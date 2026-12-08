@@ -209,6 +209,26 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 @media (max-width:980px){.ggrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.card.sd{grid-template-columns:1fr}.sd .stage{min-height:420px}.sd .stage:after{background:linear-gradient(180deg,transparent 70%,rgba(14,16,21,.9))}}
 @media (max-width:560px){.gcard{grid-template-columns:1fr;justify-items:center;text-align:center}.gcard .chips{justify-content:center}.gcard .tag{align-self:center}}
 
+
+.note{display:flex;gap:12px;align-items:flex-start;max-width:760px;color:#C9CDD6;background:rgba(255,200,87,.06);border:1px solid rgba(255,200,87,.25);border-radius:14px;padding:14px 18px;margin:0 0 40px;font-size:15px}
+.note span{color:var(--gold);font-size:18px;line-height:1.4}
+.phone{cursor:pointer}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone .expand{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:17px;opacity:0;transition:opacity .25s;backdrop-filter:blur(4px)}
+.phone:hover .expand{opacity:1}
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(3,4,7,.86);backdrop-filter:blur(10px)}
+.modal.open{display:grid;animation:mIn .3s ease}
+@keyframes mIn{from{opacity:0}to{opacity:1}}
+.modal video{height:min(88vh,960px);aspect-ratio:9/16;max-width:94vw;border-radius:22px;box-shadow:0 30px 120px rgba(0,0,0,.8);background:#000}
+.modal .x{position:absolute;top:20px;right:24px;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:24px;cursor:pointer}
+
+
+.dl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px}
+.btn.dlb{padding:11px 18px;border-radius:12px;font-size:15px;box-shadow:0 8px 30px -10px rgba(0,0,0,.6)}
+.btn.dlb:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.howto{color:var(--mut);font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px dashed #3A4050}
+.howto:hover{color:var(--txt);border-color:var(--txt)}
+
 @media (max-width:860px){
   .card{grid-template-columns:1fr}
   .card .stage{min-height:280px}
@@ -234,6 +254,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
     <ul>
       <li><a href="#software">Software</a></li>
       <li><a href="#games">Games</a></li>
+      <li><a href="install.html">Install</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -272,12 +293,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
   <div class="scroll" aria-hidden="true"></div>
 </header>
 
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span><b>BASSLAB</b> <i>✦</i> <b>STAR DICE</b> <i>✦</i> <b>SANDMAW</b> <i>✦</i> <b>ZLATNO PITANJE</b> <i>✦</i> <b>PI LAB</b> <i>✦</i> <b>ECHO PANEL</b> <i>✦</i> <b>QUIVER QUEST</b> <i>✦</i></span>
-    <span><b>BASSLAB</b> <i>✦</i> <b>STAR DICE</b> <i>✦</i> <b>SANDMAW</b> <i>✦</i> <b>ZLATNO PITANJE</b> <i>✦</i> <b>PI LAB</b> <i>✦</i> <b>ECHO PANEL</b> <i>✦</i> <b>QUIVER QUEST</b> <i>✦</i></span>
-  </div>
-</div>
+
 
 
 <section id="numbers" style="padding:70px 0 0">
@@ -331,7 +347,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <section id="games">
   <div class="wrap">
     <p class="label reveal">Games</p>
-    <h2 class="reveal">Games we can't stop playing</h2>
+    <h2 class="reveal" style="margin-bottom:18px">Games we can't stop playing</h2>
+    <p class="note reveal"><span>⚠</span> All our games are still in active development. Expect early-access features, occasional bugs and lots of updates – your feedback helps us make them better.</p>
 
     <div class="card sd reveal tilt">
       <div class="stage">
@@ -345,58 +362,51 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
         <p class="desc">Collect dice with unique powers, merge them up to three stars and defend against waves of cute monsters and wild bosses. Every world plays differently.</p>
         <p class="worlds-label">✦ 32 hand-made worlds</p>
         <div class="worlds"><div class="row"><img src="img/p/ar00.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar01.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar02.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar03.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar04.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar05.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar06.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar07.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar08.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar09.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar10.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar11.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar12.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar13.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar14.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar15.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar16.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar17.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar18.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar19.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar20.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar21.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar22.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar23.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar24.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar25.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar26.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar27.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar28.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar29.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar30.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar31.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar00.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar01.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar02.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar03.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar04.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar05.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar06.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar07.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar08.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar09.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar10.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar11.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar12.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar13.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar14.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar15.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar16.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar17.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar18.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar19.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar20.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar21.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar22.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar23.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar24.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar25.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar26.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar27.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar28.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar29.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar30.webp" alt="" width="150" height="264" loading="lazy"><img src="img/p/ar31.webp" alt="" width="150" height="264" loading="lazy"></div></div>
+        <button class="btn primary play-trailer" data-trailer="img/p/t_sd.mp4" style="margin-top:22px;border:0;cursor:pointer;font:inherit;font-weight:700;background:var(--gold);color:#2A1C00;box-shadow:0 10px 40px -10px rgba(255,200,87,.7)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch the trailer</button>
+        <div class="dl"><a class="btn dlb" href="https://drive.google.com/drive/folders/1pRNSuDAQAuKXlbP9BCw_IjTbdzSvmB-e?usp=sharing" target="_blank" rel="noopener" style="background:#FFC857;color:#1A1200"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a><a class="howto" href="install.html">How to install →</a></div>
         <div class="chips" style="margin-top:18px"><span class="chip">60+ collectible dice</span><span class="chip">Boss fights</span><span class="chip">Kid friendly</span></div>
       </div>
     </div>
 
     <div class="ggrid">
       <div class="gcard reveal tilt2" style="--accent:#FFB347">
-        <div class="phone"><div class="scr"><img src="img/p/sm1.webp" alt="Sandmaw loading screen with giant sand worm" width="420" height="746" loading="lazy"></div></div>
+        <div class="phone" data-trailer="img/p/t_sm.mp4" role="button" tabindex="0" aria-label="Play Sandmaw trailer"><div class="scr"><video class="tv" muted loop playsinline preload="none" poster="img/p/t_sm.jpg" data-src="img/p/t_sm.mp4" aria-label="Sandmaw trailer"></video><span class="expand">⤢</span></div></div>
         <div>
-          <span class="tag live" style="color:#FFB347;background:rgba(255,179,71,.08);border-color:rgba(255,179,71,.3)">Finished</span>
+          <span class="tag live" style="color:#FFB347;background:rgba(255,179,71,.08);border-color:rgba(255,179,71,.3)">Early access</span>
           <h3>Sandmaw</h3>
           <p class="platform">Android &amp; iOS · arena</p>
           <p class="desc">Become a giant sand worm: eat everything, dive under the dunes and swallow smaller worms. Four desert arenas, 16 skins and upgrades.</p>
-          <div class="chips"><span class="chip ok">Playable now</span><span class="chip wip">Online mode soon</span></div>
+          <div class="chips"><span class="chip ok">Playable</span><span class="chip wip">Online mode soon</span></div>
+          <div class="dl"><a class="btn dlb" href="https://drive.google.com/drive/folders/1MTS3OiG7YGRbgyebI573Mt9AsRHKnO4U?usp=sharing" target="_blank" rel="noopener" style="background:#FFB347;color:#1A1200"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a><a class="howto" href="install.html">How to install →</a></div>
         </div>
       </div>
 
       <div class="gcard reveal tilt2" style="--accent:#FFD54A">
-        <div class="phone"><div class="scr">
-          <img src="img/p/zp1.webp" alt="Zlatno pitanje main menu" width="420" height="747" loading="lazy">
-          <img src="img/p/zp2.webp" alt="Zlatno pitanje question screen" width="420" height="747" loading="lazy">
-          <img src="img/p/zp3.webp" alt="Zlatno pitanje correct answer" width="420" height="747" loading="lazy">
-        </div></div>
+        <div class="phone" data-trailer="img/p/t_zp.mp4" role="button" tabindex="0" aria-label="Play Zlatno pitanje trailer"><div class="scr"><video class="tv" muted loop playsinline preload="none" poster="img/p/t_zp.jpg" data-src="img/p/t_zp.mp4" aria-label="Zlatno pitanje trailer"></video><span class="expand">⤢</span></div></div>
         <div>
-          <span class="tag live" style="color:#FFD54A;background:rgba(255,213,74,.08);border-color:rgba(255,213,74,.3)">Finished</span>
+          <span class="tag live" style="color:#FFD54A;background:rgba(255,213,74,.08);border-color:rgba(255,213,74,.3)">Early access</span>
           <h3>Zlatno pitanje</h3>
           <p class="platform">Android · Croatian</p>
           <p class="desc">A TV-style quiz show in Croatian: climb the money ladder, use 50:50, ask the audience or call a friend. Over 6,000 questions.</p>
           <div class="chips"><span class="chip ok">6,153 questions</span><span class="chip">Quick 60 s round</span></div>
+          <div class="dl"><a class="btn dlb" href="https://drive.google.com/drive/folders/1Cpi5XGXZcAIHpC_Q2eMQ0ehtl9tUPKXf?usp=sharing" target="_blank" rel="noopener" style="background:#FFD54A;color:#1A1200"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a><a class="howto" href="install.html">How to install →</a></div>
         </div>
       </div>
 
       <div class="gcard reveal tilt2" style="--accent:#B48CFF">
-        <div class="phone"><div class="scr">
-          <img src="img/p/pl1.webp" alt="Pi Lab home with six learning planets" width="420" height="952" loading="lazy">
-          <img src="img/p/pl2.webp" alt="Pi Lab numbers planet with topics" width="420" height="952" loading="lazy">
-          <img src="img/p/pl3.webp" alt="Pi Lab discovery cards" width="420" height="952" loading="lazy">
-        </div></div>
+        <div class="phone" data-trailer="img/p/t_pl.mp4" role="button" tabindex="0" aria-label="Play Pi Lab trailer"><div class="scr"><video class="tv" muted loop playsinline preload="none" poster="img/p/t_pl.jpg" data-src="img/p/t_pl.mp4" aria-label="Pi Lab trailer"></video><span class="expand">⤢</span></div></div>
         <div>
-          <span class="tag live" style="color:#B48CFF;background:rgba(180,140,255,.08);border-color:rgba(180,140,255,.3)">Finished</span>
+          <span class="tag live" style="color:#B48CFF;background:rgba(180,140,255,.08);border-color:rgba(180,140,255,.3)">Early access</span>
           <h3>Pi Lab</h3>
           <p class="platform">Android · German · offline</p>
           <p class="desc">A learning adventure for curious kids across six planets: maths, German grammar, geometry, physics, chemistry and coding. After 15 minutes of science, grammar tasks unlock more play time.</p>
           <div class="chips"><span class="chip ok">No ads</span><span class="chip">Parent area</span><span class="chip">Offline</span></div>
+          <div class="dl"><a class="btn dlb" href="https://drive.google.com/drive/folders/1wnLsVtOXcwdVGRdta0UO4BUqifTPfQH-?usp=sharing" target="_blank" rel="noopener" style="background:#B48CFF;color:#1A1200"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a><a class="howto" href="install.html">How to install →</a></div>
         </div>
       </div>
 
       <div class="gcard reveal tilt2" style="--accent:#5BE37D">
-        <div class="phone"><div class="scr">
-          <img src="img/p/qq1.webp" alt="Quiver Quest main menu" width="420" height="825" loading="lazy">
-          <img src="img/p/qq2.webp" alt="Quiver Quest first room" width="420" height="825" loading="lazy">
-          <img src="img/p/qq3.webp" alt="Quiver Quest later room" width="420" height="825" loading="lazy">
-        </div></div>
+        <div class="phone" data-trailer="img/p/t_qq.mp4" role="button" tabindex="0" aria-label="Play Quiver Quest trailer"><div class="scr"><video class="tv" muted loop playsinline preload="none" poster="img/p/t_qq.jpg" data-src="img/p/t_qq.mp4" aria-label="Quiver Quest trailer"></video><span class="expand">⤢</span></div></div>
         <div>
           <span class="tag dev">In development</span>
           <h3>Quiver Quest</h3>
@@ -423,6 +433,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 </section>
 </main>
 
+<div class="modal" id="modal" role="dialog" aria-label="Trailer"><button class="x" aria-label="Close">×</button><video controls playsinline loop></video></div>
 <footer>© 2026 TDF Studio</footer>
 
 <script>
@@ -540,6 +551,23 @@ document.querySelectorAll('.tilt2').forEach(function(c){
 var vid=document.querySelector('.sd video');
 if(vid){if(reduce){vid.removeAttribute('autoplay');vid.pause();}
   new IntersectionObserver(function(es){es.forEach(function(e){if(reduce)return;if(e.isIntersecting)vid.play().catch(function(){});else vid.pause();});}).observe(vid);}
+
+
+/* phone trailers: lazy-load and play when visible */
+var tvs=document.querySelectorAll('video.tv');
+var tio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+  if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;}if(!reduce)v.play().catch(function(){});}else{v.pause();}});},{threshold:.35});
+tvs.forEach(function(v){tio.observe(v);});
+/* trailer modal */
+var modal=document.getElementById('modal'),mv=modal.querySelector('video');
+function openT(src){mv.src=src;modal.classList.add('open');mv.muted=false;mv.play().catch(function(){mv.muted=true;mv.play();});}
+function closeT(){modal.classList.remove('open');mv.pause();mv.removeAttribute('src');mv.load();}
+document.querySelectorAll('[data-trailer]').forEach(function(el){
+  el.addEventListener('click',function(e){e.preventDefault();openT(el.dataset.trailer);});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openT(el.dataset.trailer);}});
+});
+modal.addEventListener('click',function(e){if(e.target===modal||e.target.classList.contains('x'))closeT();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeT();});
 
 /* Star Dice stars and sparks (removed) */
 if(false){
