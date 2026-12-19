@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://ebknefmiavymroqfjcnj.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+
+<title>StreamLab · Quick Connect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>TDF <span>Quick Connect</span></h1>
+  <p id="intro" data-t="intro"></p>
+  <form id="form" autocomplete="off" novalidate>
+    <label for="email" data-t="email"></label>
+    <textarea id="email" rows="9" spellcheck="false" autocapitalize="off"></textarea>
+    <details>
+      <summary data-t="manual"></summary>
+      <label for="server" data-t="server"></label>
+      <input id="server" type="text" inputmode="url" spellcheck="false" autocapitalize="off" autocorrect="off">
+      <label for="user" data-t="user"></label>
+      <input id="user" type="text" spellcheck="false" autocapitalize="off" autocorrect="off">
+      <label for="pass" data-t="pass"></label>
+      <input id="pass" type="password">
+    </details>
+    <button id="send" type="submit" data-t="send"></button>
+  </form>
+  <section id="result" hidden>
+    <p data-t="compare"></p>
+    <p id="code" aria-live="polite"></p>
+  </section>
+  <p id="status" role="status"></p>
+</main>
+<script src="tdf-crypto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
