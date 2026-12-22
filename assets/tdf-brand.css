@@ -251,3 +251,16 @@ footer.tdf-foot.no-social .foot-links { justify-content: flex-end; }
 .page-main #star-dice .phone { height: auto; min-height: clamp(300px, 24vw, 360px); }
 .page-main #star-dice .phone .scr { height: clamp(270px, 22vw, 330px); }
 @media (max-width: 860px) { .page-main #star-dice .phone { min-height: 340px; } }
+
+/* TDF Labs categories: Music · Software · Apps (22 Dec 2026) */
+.cat-tabs { position: sticky; top: 78px; z-index: 4; display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 34px; padding: 8px; width: fit-content; border-radius: 16px; background: #07080fcc; backdrop-filter: blur(10px); border: 1px solid #ffffff12; }
+.cat-tabs a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 11px; text-decoration: none; color: var(--mut); font-weight: 700; font-size: .9rem; border: 1px solid transparent; background: var(--metal) padding-box, linear-gradient(90deg, #34365a, #2b2d44 50%, #34365a) border-box; transition: color .2s, box-shadow .2s, transform .2s; }
+.cat-tabs a:hover, .cat-tabs a.on { color: #fff; background: linear-gradient(180deg, #ffffff26, #fff0 55%) padding-box, var(--rim) padding-box, var(--rim) border-box; box-shadow: 0 10px 26px -12px #8240ffcc; transform: translateY(-1px); }
+.cat-group { scroll-margin-top: 150px; margin-top: clamp(30px, 5vw, 56px); }
+.cat-tabs + .cat-group { margin-top: 0; }
+.cat-head { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #ffffff10; }
+.cat-head .cat-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; font-size: 1.35rem; background: linear-gradient(135deg, #2e46ff55, #e03cff44); border: 1px solid #8240ff77; box-shadow: 0 8px 24px -10px #8240ffcc; }
+.cat-head h3 { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.02em; }
+.cat-head p { margin: 2px 0 0; color: var(--mut); font-size: .95rem; }
+.struct-card { margin-top: 0; }
+@media (max-width: 640px) { .cat-tabs { position: static; width: auto; } .cat-tabs a { flex: 1; justify-content: center; padding: 8px 10px; } }

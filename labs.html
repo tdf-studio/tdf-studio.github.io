@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TDF Labs – TDF Studio</title>
-<meta name="description" content="TDF Labs: BassLab, PianoLab and StreamLab – software and music tools from TDF Studio.">
+<meta name="description" content="TDF Labs: BassLab, PianoLab, StructLab and StreamLab – music tools, Windows software and apps from TDF Studio.">
 <link rel="canonical" href="https://tdf-studio.github.io/labs.html">
 <meta name="theme-color" content="#06070A">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -41,13 +41,20 @@
 
 <main id="top" class="page-main">
 <div class="welcome wrap labs"><img src="img/brand/labs-mark.webp" alt="" width="56" height="60"><h1><span data-t="welcomeTo">Welcome to</span> <em>Labs</em></h1></div>
-<section id="software">
+<section id="labs">
   <div class="wrap">
     <div class="section-heading labs-heading reveal">
       <div><h2 data-t="labsHeading">Apps that make everyday life better</h2></div>
       <p data-t="labLead">Music tools and everyday software</p>
     </div>
-    <a class="card stream-card bass-card reveal" id="basslab" href="basslab/">
+      <div class="cat-tabs reveal" role="navigation" aria-label="Categories">
+        <a href="#music"><span>🎵</span><span data-t="catMusic">Music</span></a>
+        <a href="#software"><span>🗂️</span><span data-t="catSoftware">Software</span></a>
+        <a href="#apps"><span>📺</span><span data-t="catApps">Apps</span></a>
+      </div>
+      <div class="cat-group" id="music">
+        <div class="cat-head reveal"><span class="cat-ic">🎵</span><div><h3 data-t="catMusic">Music</h3><p data-t="catMusicLead">Turn songs into something you can read, slow down and play along with.</p></div></div>
+        <a class="card stream-card bass-card reveal" id="basslab" href="basslab/">
       <div class="stage"><div class="tv monitor"><img src="img/brand/basslab-screen.webp" alt="BassLab with the song Soul Jazz (Rainy Night)" width="1400" height="831" loading="lazy"></div>
         <svg id="tabsvg" viewBox="0 0 600 380" aria-hidden="true" style="display:none"></svg></div>
       <div class="info">
@@ -58,24 +65,12 @@
         <span class="more"><span data-t="discover">Discover BassLab</span> <span>→</span></span>
       </div>
     </a>
-    <a class="card stream-card reveal" id="streamlab" href="streamlab/">
-      <div class="stage"><div class="tv"><img src="img/brand/streamlab-tv.webp" alt="StreamLab home screen on a TV" width="1400" height="774" loading="lazy"></div></div>
-      <div class="info">
-        <img class="lockup" src="img/brand/streamlab-lockup.webp" alt="StreamLab" width="900" height="221">
-        <span class="tag live" data-t="slAvailable">Available on Fire TV</span>
-        <p class="platform">Fire TV · Android TV</p>
-        <p class="desc" data-t="slDesc">IPTV player for Fire TV: set up from your phone by QR code, smart sorting by genre, language and country, actor pages, weather, radio and a screensaver. 14 languages.</p>
-        <span class="more"><span data-t="slDiscover">Discover StreamLab</span> <span>→</span></span>
-      </div>
-    </a>
-
-
-    <div class="labs-head reveal">
+      <div class="labs-head reveal">
       <p class="label" style="margin-bottom:10px" data-t="labFamily">The Lab family</p>
       <h3 data-t="moreInstruments">More instruments are on the way</h3>
       <p data-t="labEngine">Built on the same engine as BassLab – turn music into something you can read, slow down and play along with.</p>
     </div>
-    <a class="card stream-card piano-card reveal" id="pianolab" href="pianolab/">
+      <a class="card stream-card piano-card reveal" id="pianolab" href="pianolab/">
       <div class="stage"><div class="tv monitor"><img src="img/brand/pianolab-screen.webp" alt="PianoLab with the song Soothing Piano" width="1400" height="831" loading="lazy"></div></div>
       <div class="info">
         <img class="lockup" src="img/brand/pianolab-lockup.webp" alt="PianoLab" width="900" height="243">
@@ -87,12 +82,40 @@
       </div>
     </a>
       </div>
+      <div class="cat-group" id="software">
+        <div class="cat-head reveal"><span class="cat-ic">🗂️</span><div><h3 data-t="catSoftware">Software</h3><p data-t="catSoftwareLead">Tools for Windows that keep your PC organised.</p></div></div>
+        <a class="card stream-card piano-card struct-card reveal" id="structlab" href="structlab/">
+        <div class="stage"><div class="tv monitor"><img src="img/brand/structlab-home.webp" alt="StructLab home screen" width="1440" height="900" loading="lazy"></div></div>
+        <div class="info">
+          <img class="lockup" src="img/brand/structlab-lockup.webp" alt="StructLab" width="900" height="263">
+          <span class="tag soon" data-t="stDev">In development</span>
+          <p class="platform" data-t="stPlatform">Windows · coming to Microsoft Store</p>
+          <p class="desc" data-t="stDesc">An intelligent file manager for Windows: finds exact duplicates, shows what takes up space, cleans up safely, puts your photos on a map and converts files. Every change is shown first and can be undone.</p>
+          <div class="chips"><span class="chip acc">Duplicates</span><span class="chip">Disk analyzer</span><span class="chip">Photo map</span><span class="chip">Undo</span></div>
+          <span class="more"><span data-t="stDiscover">Discover StructLab</span> <span>→</span></span>
+        </div>
+      </a>
+      </div>
+      <div class="cat-group" id="apps">
+        <div class="cat-head reveal"><span class="cat-ic">📺</span><div><h3 data-t="catApps">Apps</h3><p data-t="catAppsLead">Apps for your TV and phone.</p></div></div>
+        <a class="card stream-card reveal" id="streamlab" href="streamlab/">
+      <div class="stage"><div class="tv"><img src="img/brand/streamlab-tv.webp" alt="StreamLab home screen on a TV" width="1400" height="774" loading="lazy"></div></div>
+      <div class="info">
+        <img class="lockup" src="img/brand/streamlab-lockup.webp" alt="StreamLab" width="900" height="221">
+        <span class="tag live" data-t="slAvailable">Available on Fire TV</span>
+        <p class="platform">Fire TV · Android TV</p>
+        <p class="desc" data-t="slDesc">IPTV player for Fire TV: set up from your phone by QR code, smart sorting by genre, language and country, actor pages, weather, radio and a screensaver. 14 languages.</p>
+        <span class="more"><span data-t="slDiscover">Discover StreamLab</span> <span>→</span></span>
+      </div>
+    </a>
+      </div>
+    </div>
 </section>
 </main>
 
 <footer class="tdf-foot">
   <div class="foot-brand"><img src="img/brand/tdf-mark.webp" alt="" width="26" height="32"><span>© 2026 TDF Studio</span></div>
-  <div class="foot-links"><a href="labs.html">TDF Labs</a><a href="games.html">TDF Games</a><a href="openlab.html">TDF OpenLab</a><a href="basslab/">BassLab</a><a href="pianolab/">PianoLab</a><a href="streamlab/">StreamLab</a><a href="datenschutz.html" data-t="privacy">Privacy</a><a href="impressum.html">Impressum</a></div>
+  <div class="foot-links"><a href="labs.html">TDF Labs</a><a href="games.html">TDF Games</a><a href="openlab.html">TDF OpenLab</a><a href="basslab/">BassLab</a><a href="pianolab/">PianoLab</a><a href="structlab/">StructLab</a><a href="streamlab/">StreamLab</a><a href="datenschutz.html" data-t="privacy">Privacy</a><a href="impressum.html">Impressum</a></div>
   <ul class="foot-social"><li><a href="https://www.youtube.com/@tdf.studio.official" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.6 15.1V8.9l5.8 3.1z"/></svg></a></li><li><a href="https://www.instagram.com/tdf.studio.official" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a></li><li><a href="https://www.facebook.com/tdf.studio.official" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></li><li><a href="https://www.tiktok.com/@tdf.studio.official" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.1c-1.5.1-2.8-.4-4-1.2v5.7c0 4.3-4.7 7-8.3 4.6-3.6-2.4-2.5-8.2 2.3-8.8v3.2c-2.3.4-2.4 3.4-.3 4 1.5.4 3.1-.6 3.1-2.3V3z"/></svg></a></li><li><a href="https://discord.gg/bnN8FGdEw9" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a></li><li><a target="_blank" href="https://github.com/tdf-studio" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></li></ul>
 </footer>
 

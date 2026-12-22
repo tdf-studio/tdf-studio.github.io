@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StructLab – intelligent file manager for Windows | TDF Studio</title>
+<meta name="description" content="StructLab by TDF Studio: an intelligent file manager for Windows. Exact duplicates, disk analysis, safe cleanup, photos on a map, file conversion – every change shown first and undoable. In development, coming to the Microsoft Store.">
+<link rel="canonical" href="https://tdf-studio.github.io/structlab/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="theme-color" content="#05050B">
+<meta property="og:title" content="StructLab – your files, finally in order">
+<meta property="og:image" content="https://tdf-studio.github.io/img/brand/structlab-home.webp">
+<style>
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(../fonts/montserrat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(../fonts/montserrat-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(../fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(../fonts/montserrat-latin-800-normal.woff2) format("woff2")}
+:root{--bg:#05050b;--txt:#eef0fa;--mut:#a3aacb;--line:#262842;--blue:#2e46ff;--ind:#6f86ff;--vio:#8240ff;--mag:#e03cff;--plat:#cfd5e3;
+--rim:linear-gradient(90deg,#2e46ff,#8240ff 50%,#e03cff);--metal:linear-gradient(180deg,#1b1c27,#10111a 48%,#08090e)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--txt);font:1rem/1.65 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#c9b8ff}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+:focus-visible{outline:2px solid var(--mag);outline-offset:4px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#05050bf2,#05050bc8);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
+.home{display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none;font-weight:800;font-size:.86rem;letter-spacing:.04em}
+.home img{width:28px}
+header nav{display:flex;gap:22px;margin-left:auto}
+header nav a{color:var(--mut);text-decoration:none;font-size:.84rem;font-weight:600}
+header nav a:hover{color:var(--txt)}
+.langsel{appearance:none;-webkit-appearance:none;background:var(--metal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a9a6c9' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center;color:#fff;font:700 .8rem Montserrat,system-ui,sans-serif;padding:8px 30px 8px 12px;border-radius:12px;border:1px solid #2f3150;cursor:pointer}
+.langsel:focus-visible{outline:2px solid #8b5cf6;outline-offset:2px}.langsel option{background:#0b0b14;color:#fff}
+@media(max-width:820px){.langsel{margin-left:auto}}
+.langs{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--metal);border:1px solid #2f3150}
+.langs a{color:var(--mut);text-decoration:none;font-size:.76rem;font-weight:700;padding:5px 9px;border-radius:8px}
+.langs a.on{color:#fff;background:var(--rim)}
+@media(max-width:820px){header nav{display:none}.langs{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,90px) 0 clamp(30px,5vw,60px);
+background:radial-gradient(50% 60% at 75% 35%,#2e46ff38,transparent 65%),radial-gradient(40% 55% at 98% 90%,#e03cff2e,transparent 60%),url(../img/brand/backdrop.webp) center / cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05050b 18%,#05050bcc 45%,#05050b33);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);align-items:center}
+.lockup{width:min(400px,90%)}
+.kicker{display:inline-flex;align-items:center;gap:8px;margin:22px 0 10px;padding:5px 12px;border-radius:99px;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid #8240ff88;background:linear-gradient(90deg,#2e46ff2a,#e03cff2a)}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mag);box-shadow:0 0 10px var(--mag)}
+h1{font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,#8fa1ff,#c4a6ff 45%,#e03cff);-webkit-background-clip:text;background-clip:text}
+.lead{color:var(--mut);font-size:1.06rem;max-width:34em;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.88rem;color:#fff;border:1px solid transparent}
+.btn.primary{background:linear-gradient(180deg,#ffffff30,#fff0 55%) padding-box,var(--rim) padding-box,var(--rim) border-box;box-shadow:inset 0 1px 0 #ffffff55,0 12px 30px -12px #8240ffcc}
+.btn.ghost{background:var(--metal) padding-box,linear-gradient(90deg,#3a3d5a,#2b2d44 50%,#3a3d5a) border-box;box-shadow:inset 0 1px 0 #cfd5e32e}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;color:var(--mut);font-size:.82rem;font-weight:600}
+.facts b{color:var(--txt)}
+.tv{filter:drop-shadow(0 30px 50px #2e46ff44) drop-shadow(0 20px 60px #e03cff2a)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* gallery */
+.gallery{padding:30px 0 10px}
+.stage{position:relative;max-width:1060px;margin:0 auto}
+.stage figure{margin:0;display:none}
+.stage figure.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stage figcaption{text-align:center;color:var(--mut);font-size:.9rem;margin-top:-6px}
+.thumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.thumbs button{font:inherit;font-size:.8rem;font-weight:700;color:var(--mut);cursor:pointer;min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid transparent;background:var(--metal) padding-box,linear-gradient(90deg,#34365a,#2b2d44 50%,#34365a) border-box}
+.thumbs button.on{color:#fff;background:linear-gradient(180deg,#ffffff26,#fff0 55%) padding-box,var(--rim) padding-box,var(--rim) border-box}
+
+/* sections */
+section.block{padding:clamp(50px,7vw,90px) 0}
+.label{color:#9fb0ff;font-size:.74rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
+h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+.intro{color:var(--mut);max-width:44em}
+.feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;margin-top:clamp(40px,6vw,70px)}
+.feature.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.feature.flip .shot{order:2}
+.feature h3{font-size:clamp(1.25rem,2.2vw,1.7rem);margin:0 0 10px;line-height:1.2}
+.feature p{color:var(--mut);margin:0 0 12px}
+.ticks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:26px;font-size:.93rem}
+.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:4px;background:var(--rim);box-shadow:0 0 10px #8240ff99}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:.76rem;font-weight:700;padding:5px 10px;border-radius:8px;background:#151627;border:1px solid #2f3256;color:#cdd3f5}
+@media(max-width:900px){.feature,.feature.flip{grid-template-columns:minmax(0,1fr)}.feature.flip .shot{order:0}}
+
+/* grid of smaller features */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
+.card{border-radius:16px;padding:22px;border:1px solid transparent;background:var(--metal) padding-box,linear-gradient(90deg,#2e46ff55,#2b2d44 42%,#2b2d44 58%,#e03cff55) border-box;box-shadow:inset 0 1px 0 #cfd5e32b,inset 0 -26px 40px -32px #8240ffcc}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+.card p{margin:0;color:var(--mut);font-size:.9rem}
+.card .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(135deg,#2e46ff55,#e03cff44);border:1px solid #8240ff77;font-size:1.1rem}
+
+/* languages */
+.langlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.langlist span{padding:8px 14px;border-radius:10px;font-weight:600;font-size:.86rem;background:var(--metal);border:1px solid #2f3150}
+
+/* price */
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:30px}
+.price .card b{display:block;font-size:2rem;font-weight:800;line-height:1.1;margin-bottom:6px}
+.price .card.hot{background:linear-gradient(180deg,#ffffff14,#fff0 50%) padding-box,linear-gradient(135deg,#1b1f55,#2a1446) padding-box,var(--rim) border-box}
+.note{margin-top:28px;padding:18px 22px;border-radius:14px;border:1px solid #8240ff66;background:linear-gradient(90deg,#2e46ff14,#e03cff12);color:#d6daf2;font-size:.92rem}
+.note b{color:#fff}
+
+/* legal */
+.legal{padding:clamp(40px,6vw,70px) 0 70px;border-top:1px solid #ffffff10;background:#07070e}
+.legal .inner{max-width:820px;margin:0 auto}
+.legal section{display:none;color:#c6cbe2;font-size:.94rem}
+.legal section.on{display:block}
+.legal h2{font-size:1.2rem;margin:30px 0 8px;color:#c4a6ff}
+.legal ul{padding-left:20px}
+.legal .box{background:#0d0e18;border:1px solid var(--line);border-radius:14px;padding:6px 18px 12px;margin-top:10px}
+.legal .muted{color:var(--mut)}.legal .small{font-size:.82rem}
+footer{padding:26px 0 40px;color:var(--mut);font-size:.82rem;background:#07070e}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+.foot-social{display:flex;gap:8px;list-style:none;margin:0;padding:0}.foot-social a{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:var(--mut);background:var(--metal) padding-box,linear-gradient(90deg,#34365a,#2b2d44) border-box;border:1px solid transparent}.foot-social a:hover{color:#fff;background:var(--metal) padding-box,var(--rim) border-box}.foot-social svg{width:18px;height:18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+.msbadge{display:inline-block;line-height:0;border-radius:6px}.msbadge img{height:58px;width:auto;display:block}.msbadge:focus-visible{outline:2px solid #e03cff;outline-offset:4px}
+.store{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:10px 20px;border-radius:12px;text-decoration:none;color:#fff;font-weight:700;border:1px solid transparent;background:linear-gradient(180deg,#ffffff30,#fff0 55%) padding-box,var(--rim) padding-box,var(--rim) border-box;box-shadow:inset 0 1px 0 #ffffff55,0 12px 30px -12px #8240ffcc}
+.store svg{width:26px;height:26px}
+.store small{display:block;font-size:.68rem;font-weight:600;opacity:.85;line-height:1.1}
+.store b{display:block;font-size:1.05rem;line-height:1.15}
+.demo{max-width:1100px;margin:0 auto}
+.demo video{width:100%;height:auto;display:block;border-radius:16px;border:1px solid transparent;background:#000 padding-box,var(--rim) border-box;box-shadow:0 30px 70px -30px #2e46ffaa,0 24px 60px -36px #e03cffaa}
+.demo p{color:var(--mut);text-align:center;font-size:.85rem;margin-top:12px}
+.lockup{width:min(430px,92%)}
+.soon{margin-top:26px}
+.soon .chips span{background:#1a1530;border-color:#4b3a7a}
+.legal .inner p{color:#c6cbe2;font-size:.92rem}
+.badgebox{display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px}
+.soonline{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:99px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f0d8ff;border:1px solid #e03cff88;background:linear-gradient(90deg,#8240ff2e,#e03cff26)}
+.soonline::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mag);box-shadow:0 0 8px var(--mag)}
+span.msbadge{cursor:default}
+.cta{align-items:flex-start}
+</style>
+</head>
+
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../img/brand/tdf-mark.webp" alt="" width="28" height="34">TDF STUDIO</a>
+    <nav>
+      <a href="#tour" data-i="navTour">Tour</a>
+      <a href="#features" data-i="navFeatures">Features</a>
+      <a href="#safety" data-i="navSafety">Safety</a>
+      <a href="#status" data-i="navStatus">Status</a>
+    </nav>
+    <select class="langsel" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="hr">Hrvatski</option></select>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <img class="lockup" src="../img/brand/structlab-lockup.webp" alt="StructLab" width="900" height="263">
+      <span class="kicker" data-i="kicker">In development · Windows</span>
+      <h1 data-i="h1" data-html>Your files.<br><em>Finally in order.</em></h1>
+      <p class="lead" data-i="lead">StructLab is an intelligent file manager for Windows. It shows what takes up your space, finds exact duplicates, cleans up safely, puts your photos on a map and converts files – and every change is shown to you first and can be undone.</p>
+      <div class="cta">
+        <div class="badgebox"><span class="msbadge"><img data-badge src="../img/brand/ms-store-badge-en-dark.svg" alt="Get it from Microsoft" width="183" height="44"></span><span class="soonline" data-i="soon">In development</span></div>
+        <a class="btn ghost" href="#tour" data-i="ctaTour">Take the tour ▶</a>
+      </div>
+      <div class="facts"><span data-i="f1">Everything runs on your PC</span><span data-i="f2">Nothing is deleted automatically</span><span data-i="f3">Every change can be undone</span><span data-i="f4">Microsoft Store only</span></div>
+    </div>
+    <img class="tv" src="../img/brand/structlab-home.webp" alt="StructLab home screen" width="1440" height="900" fetchpriority="high">
+  </div>
+</div>
+
+<section class="gallery" id="tour">
+  <div class="wrap">
+    <p class="label" data-i="tLabel">Tour</p>
+    <h2 data-i="tH2">A look inside the development version</h2>
+    <p class="intro" data-i="tIntro">Real screenshots from StructLab, taken with test files. The design can still change before release.</p>
+    <div class="stage" style="margin-top:26px">
+      <figure class="on"><img class="tv" src="../img/brand/structlab-home.webp" alt="" width="1440" height="900" loading="lazy"><figcaption data-i="c1">Home: drives, quick actions, operations and transfers at a glance.</figcaption></figure>
+      <figure><img class="tv" src="../img/brand/structlab-duplicates.webp" alt="" width="1440" height="900" loading="lazy"><figcaption data-i="c2">Duplicates: identical content, found by fingerprint – you decide what goes.</figcaption></figure>
+      <figure><img class="tv" src="../img/brand/structlab-disk.webp" alt="" width="1440" height="900" loading="lazy"><figcaption data-i="c3">Disk analyzer: see at once which folders and file types take up space.</figcaption></figure>
+      <figure><img class="tv" src="../img/brand/structlab-map.webp" alt="" width="1440" height="900" loading="lazy"><figcaption data-i="c4">Photo Manager: your photos on a map, from the location saved in the photo.</figcaption></figure>
+      <figure><img class="tv" src="../img/brand/structlab-workspace.webp" alt="" width="1440" height="900" loading="lazy"><figcaption data-i="c5">Smart Workspace: describe the job in your own words and review the plan.</figcaption></figure>
+      <figure><img class="tv" src="../img/brand/structlab-cleanup.webp" alt="" width="1440" height="900" loading="lazy"><figcaption data-i="c6">Smart Cleanup: a clear summary of what was done and what can be restored.</figcaption></figure>
+      <figure><img class="tv" src="../img/brand/structlab-openlab.webp" alt="" width="1440" height="900" loading="lazy"><figcaption data-i="c7">Support and OpenLab: suggest features and report bugs directly from the app.</figcaption></figure>
+    </div>
+    <div class="thumbs">
+      <button type="button" class="on" data-i="b1">Home</button><button type="button" data-i="b2">Duplicates</button><button type="button" data-i="b3">Disk analyzer</button><button type="button" data-i="b4">Photo map</button><button type="button" data-i="b5">Smart Workspace</button><button type="button" data-i="b6">Cleanup</button><button type="button" data-i="b7">Support</button>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="why">
+  <div class="wrap">
+    <p class="label" data-i="wLabel">Why StructLab</p>
+    <h2 data-i="wH2">Explorer shows your files. StructLab helps you understand them.</h2>
+    <p class="intro" data-i="wIntro">Over the years, every PC fills up: downloads nobody opens again, the same photo three times, folders full of old installers. Windows Explorer shows you the files, but not what is taking up space or what is safe to remove. Many cleaning tools go the other way and delete too much, too quickly. StructLab brings a modern file manager and smart analysis together under one simple rule: nothing changes until you have seen it.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🔍</div><h3 data-i="w1t">Understand</h3><p data-i="w1p">See where your space goes, which files are identical and which folders have not been touched for years.</p></div>
+      <div class="card"><div class="ic">🧹</div><h3 data-i="w2t">Tidy up</h3><p data-i="w2p">Remove duplicates, sort downloads and organise photos by date or place – always with a preview first.</p></div>
+      <div class="card"><div class="ic">↩️</div><h3 data-i="w3t">Stay in control</h3><p data-i="w3p">Every operation goes through one queue, is logged and can be undone. Deleted files go to the Recycle Bin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="features" style="padding-top:0">
+  <div class="wrap">
+    <p class="label" data-i="fLabel">Features</p>
+    <h2 data-i="fH2">Everything you need to keep your PC organised</h2>
+
+    <div class="feature">
+      <div class="shot"><img class="tv" src="../img/brand/structlab-home.webp" alt="" width="1440" height="900" loading="lazy"></div>
+      <div>
+        <h3 data-i="t1">A modern file manager</h3>
+        <p data-i="p1">Tabs, up to four panes side by side, quick preview and details for every file. Favourites and ready-made collections such as “Last 7 days”, “Documents” or “Larger than 1 GB” take you straight to what you need.</p>
+        <ul class="ticks"><li data-i="t1a">Copy, move and rename with progress and undo</li><li data-i="t1b">Batch rename, tags, ZIP archives and metadata</li><li data-i="t1c">Network locations: SMB/NAS, SFTP and FTP</li></ul>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="shot"><img class="tv" src="../img/brand/structlab-duplicates.webp" alt="" width="1440" height="900" loading="lazy"></div>
+      <div>
+        <h3 data-i="t2">Exact duplicates, not guesses</h3>
+        <p data-i="p2">StructLab compares the actual content of files with a SHA-256 fingerprint, so only truly identical copies are shown. Hard links are not counted twice. You choose which copy stays – with one click, all but the oldest can be selected.</p>
+        <div class="chips"><span data-i="c2a">SHA-256 content check</span><span data-i="c2b">Keep the oldest</span><span data-i="c2c">To the Recycle Bin</span></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="shot"><img class="tv" src="../img/brand/structlab-disk.webp" alt="" width="1440" height="900" loading="lazy"></div>
+      <div>
+        <h3 data-i="t3">Disk analyzer and Smart Insights</h3>
+        <p data-i="p3">A tile map shows which folders are the largest; click a tile to go deeper. Next to it: space by file type, by age and the largest files. Save snapshots and compare them later to see what has grown.</p>
+        <ul class="ticks"><li data-i="t3a">Storage overview across all allowed drives</li><li data-i="t3b">Suggestions without double counting</li><li data-i="t3c">Export as CSV</li></ul>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="shot"><img class="tv" src="../img/brand/structlab-map.webp" alt="" width="1440" height="900" loading="lazy"></div>
+      <div>
+        <h3 data-i="t4">Photo Manager with a world map</h3>
+        <p data-i="p4">Gallery, timeline and a map that places your photos using the location stored in the photo itself – no location is ever guessed. Zoom with the mouse wheel and drag the map. Similar and blurry shots are grouped so you can keep the best one.</p>
+        <div class="chips"><span data-i="c4a">Timeline</span><span data-i="c4b">Offline map</span><span data-i="c4c">Similar and blurry</span><span data-i="c4d">Albums</span><span data-i="c4e">Content search</span></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="shot"><img class="tv" src="../img/brand/structlab-workspace.webp" alt="" width="1440" height="900" loading="lazy"></div>
+      <div>
+        <h3 data-i="t5">Smart Workspace: say what you need</h3>
+        <p data-i="p5">Write something like “find all photos from 2024, skip identical copies, convert to WebP and sort by month”. StructLab turns it into a plan made of fixed, tested steps. You check and edit the plan before anything happens. No commands are ever executed.</p>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="shot"><img class="tv" src="../img/brand/structlab-cleanup.webp" alt="" width="1440" height="900" loading="lazy"></div>
+      <div>
+        <h3 data-i="t6">Smart Cleanup with a dry run</h3>
+        <p data-i="p6">Cleanup always starts as a dry run: you see exactly what would be removed and how much space it frees. Temporary files and browser caches are only analysed after a separate consent. Empty folders follow strict rules – system, program and project folders are never touched.</p>
+        <ul class="ticks"><li data-i="t6a">No registry cleaning</li><li data-i="t6b">Old installers and empty folders go to the Recycle Bin</li><li data-i="t6c">Every item is checked again right before it is moved</li></ul>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="ic">🔄</div><h3 data-i="g1t">Smart Converter</h3><p data-i="g1p">Convert images, documents, audio and video. Merge several images into one PDF in the order you choose. Originals are never changed.</p></div>
+      <div class="card"><div class="ic">🗂️</div><h3 data-i="g2t">Organize and rules</h3><p data-i="g2p">Sort folders by type, date or name with rules you can test first. StructLab learns from your corrections.</p></div>
+      <div class="card"><div class="ic">☁️</div><h3 data-i="g3t">Storage Center</h3><p data-i="g3p">Local drives, NAS and cloud folders in one place. Cloud-only files are not downloaded without asking.</p></div>
+      <div class="card"><div class="ic">🧠</div><h3 data-i="g4t">Optional local AI</h3><p data-i="g4p">AI modules for photo search are downloaded only if you want them, checked for integrity and run on your PC – with automatic fallback to the CPU.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="safety" style="padding-top:0">
+  <div class="wrap">
+    <p class="label" data-i="sLabel">Safety first</p>
+    <h2 data-i="sH2">Built so that nothing goes wrong behind your back</h2>
+    <p class="intro" data-i="sIntro">A tool that can move and delete files has to be trustworthy. That is why safety is built into the core of StructLab, not added later.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🔐</div><h3 data-i="s1t">You decide what it may see</h3><p data-i="s1p">Every drive and folder has its own permission level: no access, browse only, analyse or edit. Until you decide, nothing is read.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3 data-i="s2t">System areas are protected</h3><p data-i="s2p">Windows, Program Files, ProgramData and other system folders are locked for every operation – even if a drive is fully allowed.</p></div>
+      <div class="card"><div class="ic">↩️</div><h3 data-i="s3t">Undo and Recycle Bin</h3><p data-i="s3p">All changes are journaled and can be undone. Deleting goes to the Recycle Bin; permanent deletion always asks first.</p></div>
+      <div class="card"><div class="ic">🚫</div><h3 data-i="s4t">No automatic deleting</h3><p data-i="s4p">StructLab never deletes an original because of AI or visual similarity. Suggestions are suggestions – you confirm.</p></div>
+      <div class="card"><div class="ic">💻</div><h3 data-i="s5t">Stays on your PC</h3><p data-i="s5p">Analysis, photos and AI run locally. Your files are not uploaded, and no account is needed.</p></div>
+      <div class="card"><div class="ic">⌨️</div><h3 data-i="s6t">No hidden commands</h3><p data-i="s6p">StructLab does not run PowerShell or CMD commands from your requests and does not change Windows security settings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="status" style="padding-top:0">
+  <div class="wrap">
+    <p class="label" data-i="stLabel">Status</p>
+    <h2 data-i="stH2">Where StructLab is today</h2>
+    <p class="intro" data-i="stIntro">StructLab is still in development. The core is built and covered by automated tests; now comes the polish.</p>
+    <div class="price">
+      <div class="card"><b data-i="st1b">Done</b><p data-i="st1p">File manager, operations with undo, permissions, duplicates, disk analysis, cleanup, Photo Manager, converter, Smart Workspace, network locations and the support link.</p></div>
+      <div class="card hot"><b data-i="st2b">Now</b><p data-i="st2p">Design polish and preparation for the Microsoft Store.</p></div>
+      <div class="card"><b data-i="st3b">Next</b><p data-i="st3p">Real-world testing, then release in the Microsoft Store. Price and release date will be announced.</p></div>
+    </div>
+    <div class="note" data-i="noteText" data-html><b>Have an idea?</b> Tell us what StructLab should be able to do in <a href="../openlab.html?product=structlab">TDF OpenLab</a>. Interface languages: English, German and Croatian.</div>
+  </div>
+</section>
+</main>
+
+<div class="legal" id="legal"><div class="inner wrap">
+  <p><span data-i="legal1">StructLab is developed by TDF Studio.</span> <a href="../datenschutz.html" data-i="privacy">Privacy</a> · <a href="../impressum.html">Impressum</a> · <a href="mailto:tdf.studio.official@gmail.com">tdf.studio.official@gmail.com</a></p>
+</div></div>
+
+<footer><div class="wrap"><span>© 2026 TDF Studio</span><a href="mailto:tdf.studio.official@gmail.com">tdf.studio.official@gmail.com</a><ul class="foot-social"><li><a href="https://www.youtube.com/@tdf.studio.official" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.6 15.1V8.9l5.8 3.1z"/></svg></a></li><li><a href="https://www.instagram.com/tdf.studio.official" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a></li><li><a href="https://www.facebook.com/tdf.studio.official" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></li><li><a href="https://www.tiktok.com/@tdf.studio.official" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.1c-1.5.1-2.8-.4-4-1.2v5.7c0 4.3-4.7 7-8.3 4.6-3.6-2.4-2.5-8.2 2.3-8.8v3.2c-2.3.4-2.4 3.4-.3 4 1.5.4 3.1-.6 3.1-2.3V3z"/></svg></a></li><li><a href="https://discord.gg/bnN8FGdEw9" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a></li><li><a target="_blank" href="https://github.com/tdf-studio" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></li></ul></div></footer>
+
+<script>
+(function(){
+var T={"de": {"navTour": "Rundgang", "navFeatures": "Funktionen", "navSafety": "Sicherheit", "navStatus": "Status", "kicker": "In Entwicklung · Windows", "h1": "Deine Dateien.<br><em>Endlich in Ordnung.</em>", "lead": "StructLab ist ein intelligenter Dateimanager für Windows. Er zeigt, was deinen Speicher belegt, findet exakte Duplikate, räumt sicher auf, zeigt deine Fotos auf einer Karte und konvertiert Dateien – und jede Änderung siehst du vorher und kannst sie rückgängig machen.", "soon": "In Entwicklung", "ctaTour": "Rundgang ansehen ▶", "f1": "Alles läuft auf deinem PC", "f2": "Nichts wird automatisch gelöscht", "f3": "Jede Änderung ist umkehrbar", "f4": "Nur im Microsoft Store", "tLabel": "Rundgang", "tH2": "Ein Blick in die Entwicklungsversion", "tIntro": "Echte Screenshots aus StructLab, aufgenommen mit Testdateien. Das Design kann sich bis zur Veröffentlichung noch ändern.", "c1": "Start: Laufwerke, Schnellaktionen, Vorgänge und Übertragungen auf einen Blick.", "c2": "Duplikate: identischer Inhalt, per Fingerabdruck gefunden – du entscheidest, was weg kommt.", "c3": "Speicheranalyse: sofort sehen, welche Ordner und Dateitypen Platz belegen.", "c4": "Foto-Manager: deine Fotos auf einer Karte, nach dem im Foto gespeicherten Ort.", "c5": "Smart Workspace: beschreibe die Aufgabe in eigenen Worten und prüfe den Plan.", "c6": "Smart Cleanup: eine klare Übersicht, was erledigt wurde und was sich wiederherstellen lässt.", "c7": "Support und OpenLab: Funktionen vorschlagen und Fehler direkt aus der App melden.", "b1": "Start", "b2": "Duplikate", "b3": "Speicheranalyse", "b4": "Fotokarte", "b5": "Smart Workspace", "b6": "Aufräumen", "b7": "Support", "wLabel": "Warum StructLab", "wH2": "Der Explorer zeigt deine Dateien. StructLab hilft dir, sie zu verstehen.", "wIntro": "Mit den Jahren füllt sich jeder PC: Downloads, die niemand mehr öffnet, dasselbe Foto dreimal, Ordner voller alter Installer. Der Windows-Explorer zeigt dir die Dateien, aber nicht, was Platz belegt oder was sicher weg kann. Viele Aufräum-Tools gehen den anderen Weg und löschen zu viel, zu schnell. StructLab verbindet einen modernen Dateimanager mit smarter Analyse unter einer einfachen Regel: Nichts ändert sich, bevor du es gesehen hast.", "w1t": "Verstehen", "w1p": "Sieh, wohin dein Speicher geht, welche Dateien identisch sind und welche Ordner seit Jahren niemand angefasst hat.", "w2t": "Aufräumen", "w2p": "Duplikate entfernen, Downloads sortieren und Fotos nach Datum oder Ort ordnen – immer zuerst mit Vorschau.", "w3t": "Die Kontrolle behalten", "w3p": "Jeder Vorgang läuft über eine Warteschlange, wird protokolliert und lässt sich rückgängig machen. Gelöschtes landet im Papierkorb.", "fLabel": "Funktionen", "fH2": "Alles, was du für einen aufgeräumten PC brauchst", "t1": "Ein moderner Dateimanager", "p1": "Tabs, bis zu vier Fenster nebeneinander, Schnellvorschau und Details zu jeder Datei. Favoriten und fertige Sammlungen wie „Letzte 7 Tage“, „Dokumente“ oder „Größer als 1 GB“ bringen dich direkt ans Ziel.", "t1a": "Kopieren, Verschieben und Umbenennen mit Fortschritt und Rückgängig", "t1b": "Mehrfach-Umbenennen, Tags, ZIP-Archive und Metadaten", "t1c": "Netzwerkorte: SMB/NAS, SFTP und FTP", "t2": "Exakte Duplikate statt Vermutungen", "p2": "StructLab vergleicht den tatsächlichen Inhalt der Dateien mit einem SHA-256-Fingerabdruck, daher erscheinen nur wirklich identische Kopien. Hardlinks werden nicht doppelt gezählt. Du wählst, welche Kopie bleibt – mit einem Klick sind alle außer der ältesten markiert.", "c2a": "SHA-256-Inhaltsprüfung", "c2b": "Älteste behalten", "c2c": "In den Papierkorb", "t3": "Speicheranalyse und Smart Insights", "p3": "Eine Kachelkarte zeigt die größten Ordner; ein Klick auf eine Kachel geht tiefer. Daneben: Platz nach Dateityp, nach Alter und die größten Dateien. Speichere Momentaufnahmen und vergleiche sie später, um zu sehen, was gewachsen ist.", "t3a": "Speicherübersicht über alle erlaubten Laufwerke", "t3b": "Vorschläge ohne Doppelzählung", "t3c": "Export als CSV", "t4": "Foto-Manager mit Weltkarte", "p4": "Galerie, Zeitleiste und eine Karte, die deine Fotos anhand des im Foto gespeicherten Orts platziert – ein Ort wird nie geschätzt. Zoomen mit dem Mausrad, Karte mit der Maus ziehen. Ähnliche und unscharfe Aufnahmen werden gruppiert, damit du die beste behältst.", "c4a": "Zeitleiste", "c4b": "Offline-Karte", "c4c": "Ähnlich und unscharf", "c4d": "Alben", "c4e": "Inhaltssuche", "t5": "Smart Workspace: sag, was du brauchst", "p5": "Schreib etwa „finde alle Fotos von 2024, überspringe identische Kopien, konvertiere zu WebP und sortiere nach Monat“. StructLab macht daraus einen Plan aus festen, getesteten Schritten. Du prüfst und bearbeitest den Plan, bevor etwas passiert. Es werden nie Befehle ausgeführt.", "t6": "Smart Cleanup mit Probelauf", "p6": "Aufräumen beginnt immer als Probelauf: Du siehst genau, was entfernt würde und wie viel Platz das bringt. Temporäre Dateien und Browser-Caches werden erst nach einer eigenen Zustimmung analysiert. Leere Ordner folgen strengen Regeln – System-, Programm- und Projektordner werden nie angefasst.", "t6a": "Keine Registry-Reinigung", "t6b": "Alte Installer und leere Ordner kommen in den Papierkorb", "t6c": "Jedes Element wird direkt vor dem Verschieben erneut geprüft", "g1t": "Smart Converter", "g1p": "Bilder, Dokumente, Audio und Video konvertieren. Mehrere Bilder in der gewünschten Reihenfolge zu einem PDF zusammenfügen. Originale bleiben unverändert.", "g2t": "Ordnen und Regeln", "g2p": "Ordner nach Typ, Datum oder Name sortieren, mit Regeln, die du vorher testen kannst. StructLab lernt aus deinen Korrekturen.", "g3t": "Storage Center", "g3p": "Lokale Laufwerke, NAS und Cloud-Ordner an einem Ort. Nur-Cloud-Dateien werden nicht ohne Nachfrage heruntergeladen.", "g4t": "Optionale lokale KI", "g4p": "KI-Module für die Fotosuche werden nur auf Wunsch heruntergeladen, auf Integrität geprüft und laufen auf deinem PC – mit automatischem Wechsel auf die CPU.", "sLabel": "Sicherheit zuerst", "sH2": "So gebaut, dass nichts hinter deinem Rücken passiert", "sIntro": "Ein Werkzeug, das Dateien verschieben und löschen kann, muss vertrauenswürdig sein. Deshalb ist Sicherheit im Kern von StructLab eingebaut und nicht nachträglich ergänzt.", "s1t": "Du entscheidest, was es sehen darf", "s1p": "Jedes Laufwerk und jeder Ordner hat eine eigene Berechtigungsstufe: kein Zugriff, nur ansehen, analysieren oder bearbeiten. Bis du entscheidest, wird nichts gelesen.", "s2t": "Systembereiche sind geschützt", "s2p": "Windows, Programme, ProgramData und andere Systemordner sind für jeden Vorgang gesperrt – auch wenn ein Laufwerk voll erlaubt ist.", "s3t": "Rückgängig und Papierkorb", "s3p": "Alle Änderungen werden protokolliert und lassen sich rückgängig machen. Löschen geht in den Papierkorb; endgültiges Löschen fragt immer zuerst.", "s4t": "Kein automatisches Löschen", "s4p": "StructLab löscht nie ein Original wegen KI oder optischer Ähnlichkeit. Vorschläge sind Vorschläge – du bestätigst.", "s5t": "Bleibt auf deinem PC", "s5p": "Analyse, Fotos und KI laufen lokal. Deine Dateien werden nicht hochgeladen, und du brauchst kein Konto.", "s6t": "Keine versteckten Befehle", "s6p": "StructLab führt aus deinen Anfragen keine PowerShell- oder CMD-Befehle aus und ändert keine Windows-Sicherheitseinstellungen.", "stLabel": "Status", "stH2": "Wo StructLab heute steht", "stIntro": "StructLab ist noch in Entwicklung. Der Kern ist gebaut und durch automatische Tests abgesichert; jetzt kommt der Feinschliff.", "st1b": "Fertig", "st1p": "Dateimanager, Vorgänge mit Rückgängig, Berechtigungen, Duplikate, Speicheranalyse, Aufräumen, Foto-Manager, Konverter, Smart Workspace, Netzwerkorte und der Support-Link.", "st2b": "Jetzt", "st2p": "Feinschliff am Design und Vorbereitung für den Microsoft Store.", "st3b": "Danach", "st3p": "Tests im echten Alltag, dann Veröffentlichung im Microsoft Store. Preis und Termin werden bekannt gegeben.", "noteText": "<b>Eine Idee?</b> Sag uns in <a href=\"../openlab.html?product=structlab\">TDF OpenLab</a>, was StructLab können soll. Sprachen der Oberfläche: Englisch, Deutsch und Kroatisch.", "legal1": "StructLab wird von TDF Studio entwickelt.", "privacy": "Datenschutz"}, "hr": {"navTour": "Obilazak", "navFeatures": "Funkcije", "navSafety": "Sigurnost", "navStatus": "Status", "kicker": "U izradi · Windows", "h1": "Tvoje datoteke.<br><em>Napokon u redu.</em>", "lead": "StructLab je pametni upravitelj datoteka za Windows. Pokazuje što zauzima prostor, pronalazi točne duplikate, sigurno čisti, prikazuje fotografije na karti i pretvara datoteke – a svaku promjenu prvo vidiš i možeš je poništiti.", "soon": "U izradi", "ctaTour": "Pogledaj obilazak ▶", "f1": "Sve radi na tvom računalu", "f2": "Ništa se ne briše automatski", "f3": "Svaka promjena se može poništiti", "f4": "Samo u Microsoft Storeu", "tLabel": "Obilazak", "tH2": "Pogled u razvojnu verziju", "tIntro": "Stvarne snimke zaslona iz StructLaba, napravljene s testnim datotekama. Dizajn se do izdavanja još može promijeniti.", "c1": "Početna: diskovi, brze radnje, operacije i prijenosi na jednom mjestu.", "c2": "Duplikati: isti sadržaj, pronađen otiskom – ti odlučuješ što odlazi.", "c3": "Analiza diska: odmah vidiš koje mape i vrste datoteka zauzimaju prostor.", "c4": "Upravitelj fotografija: tvoje fotografije na karti, prema lokaciji spremljenoj u fotografiji.", "c5": "Smart Workspace: opiši zadatak svojim riječima i provjeri plan.", "c6": "Pametno čišćenje: jasan pregled što je napravljeno i što se može vratiti.", "c7": "Podrška i OpenLab: predlaži funkcije i prijavi greške izravno iz aplikacije.", "b1": "Početna", "b2": "Duplikati", "b3": "Analiza diska", "b4": "Karta fotografija", "b5": "Smart Workspace", "b6": "Čišćenje", "b7": "Podrška", "wLabel": "Zašto StructLab", "wH2": "Explorer prikazuje datoteke. StructLab ti pomaže da ih razumiješ.", "wIntro": "S godinama se svako računalo napuni: preuzimanja koja nitko više ne otvara, ista fotografija tri puta, mape pune starih instalacija. Windows Explorer prikazuje datoteke, ali ne i što zauzima prostor ni što se sigurno može ukloniti. Mnogi alati za čišćenje idu u drugu krajnost i brišu previše, prebrzo. StructLab spaja moderan upravitelj datoteka i pametnu analizu uz jedno jednostavno pravilo: ništa se ne mijenja dok to nisi vidio.", "w1t": "Razumjeti", "w1p": "Vidi kamo odlazi prostor, koje su datoteke iste i koje mape godinama nitko nije dirao.", "w2t": "Pospremiti", "w2p": "Ukloni duplikate, razvrstaj preuzimanja i složi fotografije po datumu ili mjestu – uvijek prvo s pregledom.", "w3t": "Zadržati kontrolu", "w3p": "Svaka operacija ide kroz jedan red, bilježi se i može se poništiti. Obrisano ide u koš za smeće.", "fLabel": "Funkcije", "fH2": "Sve što trebaš za uredno računalo", "t1": "Moderan upravitelj datoteka", "p1": "Kartice, do četiri okna jedno uz drugo, brzi pregled i detalji za svaku datoteku. Favoriti i gotove zbirke poput „Zadnjih 7 dana“, „Dokumenti“ ili „Veće od 1 GB“ vode te ravno do cilja.", "t1a": "Kopiranje, premještanje i preimenovanje s napretkom i poništavanjem", "t1b": "Skupno preimenovanje, oznake, ZIP arhive i metapodaci", "t1c": "Mrežne lokacije: SMB/NAS, SFTP i FTP", "t2": "Točni duplikati, ne nagađanja", "p2": "StructLab uspoređuje stvarni sadržaj datoteka SHA-256 otiskom, pa se prikazuju samo doista iste kopije. Čvrste veze (hard link) ne broje se dvaput. Ti biraš koja kopija ostaje – jednim klikom označene su sve osim najstarije.", "c2a": "SHA-256 provjera sadržaja", "c2b": "Zadrži najstariju", "c2c": "U koš za smeće", "t3": "Analiza diska i Smart Insights", "p3": "Karta s pločicama prikazuje najveće mape; klik na pločicu vodi dublje. Pored toga: prostor po vrsti datoteke, po starosti i najveće datoteke. Spremi snimke stanja i kasnije ih usporedi da vidiš što je naraslo.", "t3a": "Pregled prostora na svim dopuštenim diskovima", "t3b": "Prijedlozi bez dvostrukog brojanja", "t3c": "Izvoz u CSV", "t4": "Upravitelj fotografija s kartom svijeta", "p4": "Galerija, vremenska crta i karta koja postavlja fotografije prema lokaciji spremljenoj u samoj fotografiji – lokacija se nikad ne nagađa. Zumiranje kotačićem miša i povlačenje karte mišem. Slične i mutne snimke grupiraju se kako bi zadržao najbolju.", "c4a": "Vremenska crta", "c4b": "Karta bez interneta", "c4c": "Slične i mutne", "c4d": "Albumi", "c4e": "Pretraga po sadržaju", "t5": "Smart Workspace: reci što trebaš", "p5": "Napiši npr. „pronađi sve fotografije iz 2024., preskoči iste kopije, pretvori u WebP i razvrstaj po mjesecima“. StructLab od toga napravi plan od unaprijed definiranih, testiranih koraka. Plan provjeriš i urediš prije nego se išta dogodi. Nikakve se naredbe ne izvršavaju.", "t6": "Pametno čišćenje s probnim prolazom", "p6": "Čišćenje uvijek počinje probnim prolazom: vidiš točno što bi se uklonilo i koliko prostora to oslobađa. Privremene datoteke i predmemorija preglednika analiziraju se tek nakon zasebnog pristanka. Prazne mape prate stroga pravila – sistemske, programske i projektne mape nikad se ne diraju.", "t6a": "Bez čišćenja registra", "t6b": "Stare instalacije i prazne mape idu u koš za smeće", "t6c": "Svaka se stavka ponovno provjerava neposredno prije premještanja", "g1t": "Smart Converter", "g1p": "Pretvaraj slike, dokumente, zvuk i video. Spoji više slika u jedan PDF redoslijedom koji odabereš. Originali se nikad ne mijenjaju.", "g2t": "Organizacija i pravila", "g2p": "Razvrstaj mape po vrsti, datumu ili nazivu pravilima koja prvo možeš isprobati. StructLab uči iz tvojih ispravaka.", "g3t": "Storage Center", "g3p": "Lokalni diskovi, NAS i mape u oblaku na jednom mjestu. Datoteke samo u oblaku ne preuzimaju se bez pitanja.", "g4t": "Opcionalni lokalni AI", "g4p": "AI moduli za pretragu fotografija preuzimaju se samo ako to želiš, provjerava im se integritet i rade na tvom računalu – uz automatski prijelaz na procesor.", "sLabel": "Sigurnost na prvom mjestu", "sH2": "Napravljen tako da se ništa ne događa iza tvojih leđa", "sIntro": "Alat koji može premještati i brisati datoteke mora biti pouzdan. Zato je sigurnost ugrađena u samu jezgru StructLaba, a ne dodana naknadno.", "s1t": "Ti odlučuješ što smije vidjeti", "s1p": "Svaki disk i mapa imaju vlastitu razinu dopuštenja: bez pristupa, samo pregled, analiza ili uređivanje. Dok ne odlučiš, ništa se ne čita.", "s2t": "Sistemska područja su zaštićena", "s2p": "Windows, Program Files, ProgramData i druge sistemske mape zaključane su za svaku operaciju – čak i kad je disk potpuno dopušten.", "s3t": "Poništavanje i koš za smeće", "s3p": "Sve promjene se bilježe i mogu se poništiti. Brisanje ide u koš za smeće; trajno brisanje uvijek prvo pita.", "s4t": "Nema automatskog brisanja", "s4p": "StructLab nikad ne briše original zbog AI-ja ili vizualne sličnosti. Prijedlozi su prijedlozi – ti potvrđuješ.", "s5t": "Ostaje na tvom računalu", "s5p": "Analiza, fotografije i AI rade lokalno. Tvoje se datoteke ne učitavaju na internet i ne treba ti račun.", "s6t": "Bez skrivenih naredbi", "s6p": "StructLab iz tvojih zahtjeva ne pokreće PowerShell ili CMD naredbe i ne mijenja sigurnosne postavke Windowsa.", "stLabel": "Status", "stH2": "Gdje je StructLab danas", "stIntro": "StructLab je još u izradi. Jezgra je izgrađena i pokrivena automatskim testovima; sada slijedi poliranje.", "st1b": "Gotovo", "st1p": "Upravitelj datoteka, operacije s poništavanjem, dopuštenja, duplikati, analiza diska, čišćenje, upravitelj fotografija, pretvarač, Smart Workspace, mrežne lokacije i poveznica za podršku.", "st2b": "Sada", "st2p": "Poliranje dizajna i priprema za Microsoft Store.", "st3b": "Zatim", "st3p": "Testiranje u stvarnoj upotrebi, zatim izdavanje u Microsoft Storeu. Cijena i datum bit će objavljeni.", "noteText": "<b>Imaš ideju?</b> Reci nam u <a href=\"../openlab.html?product=structlab\">TDF OpenLabu</a> što bi StructLab trebao znati. Jezici sučelja: engleski, njemački i hrvatski.", "legal1": "StructLab razvija TDF Studio.", "privacy": "Privatnost"}};
+var nodes=[].slice.call(document.querySelectorAll("[data-i]")),EN={};
+nodes.forEach(function(n){EN[n.dataset.i]=n.hasAttribute("data-html")?n.innerHTML:n.textContent});
+var langs=["en","de","hr"];
+function show(l){
+  if(langs.indexOf(l)<0){var sv=null;try{sv=localStorage.getItem("tdf-language")}catch(e){}var b=(sv||navigator.language||"en").slice(0,2).toLowerCase();l=langs.indexOf(b)>=0?b:"en";}
+  try{localStorage.setItem("tdf-language",l)}catch(e){}
+  var d=l==="en"?EN:T[l];
+  nodes.forEach(function(n){var v=d[n.dataset.i];if(v==null)v=EN[n.dataset.i];if(n.hasAttribute("data-html"))n.innerHTML=v;else n.textContent=v;});
+  document.querySelectorAll(".langsel").forEach(function(x){x.value=l});
+  document.querySelectorAll("img[data-badge]").forEach(function(i){i.src="../img/brand/ms-store-badge-"+(["de","hr"].indexOf(l)>=0?l:"en")+"-dark.svg"});
+  document.documentElement.lang=l;
+}
+document.querySelectorAll(".langsel").forEach(function(x){x.addEventListener("change",function(){if(location.hash.slice(1)===x.value)show(x.value);else location.hash=x.value})});
+window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(langs.indexOf(h)>=0)show(h)});
+show(location.hash.slice(1));
+var figs=[].slice.call(document.querySelectorAll(".stage figure")),btns=[].slice.call(document.querySelectorAll(".thumbs button"));
+btns.forEach(function(b,i){b.addEventListener("click",function(){figs.forEach(function(f,j){f.classList.toggle("on",i===j)});btns.forEach(function(x,j){x.classList.toggle("on",i===j)})})});
+})();
+</script>
+</body>
+</html>
