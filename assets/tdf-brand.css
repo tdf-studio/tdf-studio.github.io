@@ -185,12 +185,12 @@ html.intro-seen .brand-stage .plabel { transition-delay: 0s !important; }
 .page-main > #games:first-child { border-block-start: 0; }
 @media (max-width: 1180px) { .plabel { font-size: clamp(1rem, 1.7vw, 1.3rem); max-width: 8.5em; } }
 @media (max-width: 860px) {
-  .plabel.labs { right: auto; left: 0; top: 70%; text-align: left; }
-  .plabel.openlab { left: auto; right: 0; top: 70%; text-align: right; }
-  .plabel.labs i, .plabel.openlab i { display: none; }
+  .plabel.labs { right: auto; left: 2%; top: 21%; text-align: left; }
+  .plabel.openlab { left: auto; right: 2%; top: 21%; text-align: right; }
   .plabel small { display: none; }
   .plabel { font-size: 1.1rem; }
 }
+@media (max-width: 420px) { .plabel { font-size: 1rem; } .plabel i { margin: 0 .26em .08em; } }
 @media (prefers-reduced-motion: reduce) { .brand-stage .petals img { display: none; } }
 
 #navlist a[aria-current="page"] { color: #fff; }
