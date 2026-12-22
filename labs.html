@@ -47,13 +47,14 @@
       <div><h2 data-t="labsHeading">Apps that make everyday life better</h2></div>
       <p data-t="labLead">Music tools and everyday software</p>
     </div>
-      <div class="cat-tabs reveal" role="navigation" aria-label="Categories">
-        <a href="#music"><span>🎵</span><span data-t="catMusic">Music</span></a>
-        <a href="#software"><span>🗂️</span><span data-t="catSoftware">Software</span></a>
-        <a href="#apps"><span>📺</span><span data-t="catApps">Apps</span></a>
-      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tdfIconGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb0ff"/><stop offset=".5" stop-color="#b98cff"/><stop offset="1" stop-color="#f08bff"/></linearGradient></defs></svg>
+      <nav class="cat-tabs reveal" aria-label="Categories">
+        <a href="#music" data-cat="music"><span class="ct-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l11-2.2V16"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/><path d="M9 9.2l11-2.2"/></svg></span><span data-t="catMusic">Music</span></a>
+        <a href="#software" data-cat="software"><span class="ct-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13.5" rx="2.2"/><path d="M8.5 21h7M12 17v4M2.5 7.5h19"/><path d="M6 11h5M6 13.5h8"/></svg></span><span data-t="catSoftware">Software</span></a>
+        <a href="#apps" data-cat="apps"><span class="ct-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="14" height="10.5" rx="1.8"/><path d="M6.5 20.5h6M9.5 17v3.5M6 2.8l3.5 3.7 3.5-3.7"/><rect x="17.5" y="9" width="4.5" height="8.5" rx="1.2"/></svg></span><span data-t="catApps">Apps</span></a>
+      </nav>
       <div class="cat-group" id="music">
-        <div class="cat-head reveal"><span class="cat-ic">🎵</span><div><h3 data-t="catMusic">Music</h3><p data-t="catMusicLead">Turn songs into something you can read, slow down and play along with.</p></div></div>
+        <div class="cat-head reveal"><span class="cat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l11-2.2V16"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/><path d="M9 9.2l11-2.2"/></svg></span><div class="cat-txt"><span class="cat-num">01</span><h3 data-t="catMusic">Music</h3><p data-t="catMusicLead">Turn songs into something you can read, slow down and play along with.</p></div></div>
         <a class="card stream-card bass-card reveal" id="basslab" href="basslab/">
       <div class="stage"><div class="tv monitor"><img src="img/brand/basslab-screen.webp" alt="BassLab with the song Soul Jazz (Rainy Night)" width="1400" height="831" loading="lazy"></div>
         <svg id="tabsvg" viewBox="0 0 600 380" aria-hidden="true" style="display:none"></svg></div>
@@ -83,7 +84,7 @@
     </a>
       </div>
       <div class="cat-group" id="software">
-        <div class="cat-head reveal"><span class="cat-ic">🗂️</span><div><h3 data-t="catSoftware">Software</h3><p data-t="catSoftwareLead">Tools for Windows that keep your PC organised.</p></div></div>
+        <div class="cat-head reveal"><span class="cat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13.5" rx="2.2"/><path d="M8.5 21h7M12 17v4M2.5 7.5h19"/><path d="M6 11h5M6 13.5h8"/></svg></span><div class="cat-txt"><span class="cat-num">02</span><h3 data-t="catSoftware">Software</h3><p data-t="catSoftwareLead">Tools for Windows that keep your PC organised.</p></div></div>
         <a class="card stream-card piano-card struct-card reveal" id="structlab" href="structlab/">
         <div class="stage"><div class="tv monitor"><img src="img/brand/structlab-home.webp" alt="StructLab home screen" width="1440" height="900" loading="lazy"></div></div>
         <div class="info">
@@ -97,7 +98,7 @@
       </a>
       </div>
       <div class="cat-group" id="apps">
-        <div class="cat-head reveal"><span class="cat-ic">📺</span><div><h3 data-t="catApps">Apps</h3><p data-t="catAppsLead">Apps for your TV and phone.</p></div></div>
+        <div class="cat-head reveal"><span class="cat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="14" height="10.5" rx="1.8"/><path d="M6.5 20.5h6M9.5 17v3.5M6 2.8l3.5 3.7 3.5-3.7"/><rect x="17.5" y="9" width="4.5" height="8.5" rx="1.2"/></svg></span><div class="cat-txt"><span class="cat-num">03</span><h3 data-t="catApps">Apps</h3><p data-t="catAppsLead">Apps for your TV and phone.</p></div></div>
         <a class="card stream-card reveal" id="streamlab" href="streamlab/">
       <div class="stage"><div class="tv"><img src="img/brand/streamlab-tv.webp" alt="StreamLab home screen on a TV" width="1400" height="774" loading="lazy"></div></div>
       <div class="info">
@@ -119,6 +120,12 @@
   <ul class="foot-social"><li><a href="https://www.youtube.com/@tdf.studio.official" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.6 15.1V8.9l5.8 3.1z"/></svg></a></li><li><a href="https://www.instagram.com/tdf.studio.official" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a></li><li><a href="https://www.facebook.com/tdf.studio.official" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></li><li><a href="https://www.tiktok.com/@tdf.studio.official" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.1c-1.5.1-2.8-.4-4-1.2v5.7c0 4.3-4.7 7-8.3 4.6-3.6-2.4-2.5-8.2 2.3-8.8v3.2c-2.3.4-2.4 3.4-.3 4 1.5.4 3.1-.6 3.1-2.3V3z"/></svg></a></li><li><a href="https://discord.gg/bnN8FGdEw9" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a></li><li><a target="_blank" href="https://github.com/tdf-studio" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></li></ul>
 </footer>
 
+<script>
+(function(){var tabs=[].slice.call(document.querySelectorAll('.cat-tabs a'));if(!tabs.length||!('IntersectionObserver' in window))return;
+function set(id){tabs.forEach(function(a){a.classList.toggle('on',a.dataset.cat===id)})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.id)})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.cat-group').forEach(function(g){io.observe(g)});set('music');})();
+</script>
 <script type="module" src="assets/studio.mjs"></script>
 <script type="module" src="assets/tdf-warp.mjs"></script>
 </body>
