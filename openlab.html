@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Suggest, vote and follow development at TDF OpenLab.">
+  <title>TDF OpenLab</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="assets/openlab.css">
+  <link rel="stylesheet" href="assets/tdf-brand.css">
+  <script type="module" src="assets/openlab.mjs"></script>
+<script>try{if(sessionStorage.getItem('tdf-warp')){document.documentElement.classList.add('warp-arrive');setTimeout(function(){document.documentElement.classList.remove('warp-arrive')},1600)}}catch(e){}</script>
+  <script type="module" src="assets/tdf-warp.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="index.html" data-aria="home"><img src="img/brand/tdf-mark.webp" width="28" height="34" alt="">TDF STUDIO</a>
+    <nav aria-label="OpenLab">
+      <a href="index.html" data-t="navHome">Home</a>
+      <a href="#board" data-t="board">Development board</a>
+      <a href="#wall" data-t="wall">Wall of Realizations</a>
+      <select data-language data-aria="language" aria-label="Language"></select>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="welcome openlab"><img src="img/brand/openlab-mark.webp" alt="" width="44" height="60"><p class="welcome-title"><span data-t="welcomeTo">Welcome to</span> <em>OpenLab</em></p></div>
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>TDF <span>OpenLab</span></h1>
+        <p data-t="communityIntro">Help shape what TDF Studio builds next. Share an idea, report a problem or follow a proposal from review to release.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#submit" data-t="submit">Submit a proposal</a>
+          <a class="button" href="#board" data-t="board">Development board</a>
+        </div>
+      </div>
+      <div class="workflow" aria-label="OpenLab" data-aria="projectFlow">
+        <h2 data-t="projectFlow">From proposal to release</h2>
+        <ol>
+          <li><span class="workflow-marker"></span><span data-t="Under Review">Under review</span></li>
+          <li><span class="workflow-marker"></span><span data-t="Planned">Planned</span></li>
+          <li><span class="workflow-marker"></span><span data-t="In Development">In development</span></li>
+          <li><span class="workflow-marker"></span><span data-t="Released">Released</span></li>
+        </ol>
+      </div>
+    </header>
+    <noscript><p>OpenLab requires JavaScript. <a href="mailto:tdf.studio.official@gmail.com">Contact TDF Studio</a>.</p></noscript>
+    <p id="service-status" role="status" hidden></p>
+    <div class="board-layout">
+    <section id="board" aria-labelledby="board-heading">
+      <div class="section-head">
+        <h2 id="board-heading" data-t="board">Development board</h2>
+        <a id="back" href="openlab.html#board" data-t="back" hidden>All proposals</a>
+      </div>
+      <form class="search" id="search" role="search" hidden>
+        <input type="search" name="query" maxlength="120" data-aria="search" data-placeholder="search" aria-label="Search">
+        <button data-t="searchButton">Search</button>
+        <select id="product-filter" aria-label="Product"></select>
+        <select id="status-filter" data-aria="allStatuses" aria-label="All statuses"></select>
+      </form>
+      <div id="results"></div>
+      <div class="pagination" id="pagination" hidden>
+        <button type="button" id="prev" data-t="prev">Previous page</button>
+        <button type="button" id="next" data-t="next">Next page</button>
+      </div>
+    </section>
+    <section id="wall" aria-labelledby="wall-heading">
+      <h2 id="wall-heading" data-t="wall">Wall of Realizations</h2>
+      <div id="releases"></div>
+      <div class="pagination" id="release-pagination" hidden>
+        <button type="button" id="release-prev" data-t="prev">Previous page</button>
+        <button type="button" id="release-next" data-t="next">Next page</button>
+      </div>
+    </section>
+    </div>
+    <section id="submit" class="surface" aria-labelledby="submit-heading">
+      <h2 id="submit-heading" data-t="submit">Submit a proposal</h2>
+      <form id="proposal" hidden>
+        <div class="fields">
+          <label><span id="support-product-label">Product</span><select name="product"></select></label>
+          <label><span id="support-type-label">Request type</span><select name="request_type"></select></label>
+        </div>
+        <p id="integration-context" hidden></p>
+        <p id="private-guidance" hidden></p>
+        <div id="diagnostics-preview" hidden><details><summary id="diagnostics-title">Preview optional diagnostics</summary><pre id="diagnostics-data"></pre></details><label class="check"><input type="checkbox" name="diagnostics_consent"><span id="diagnostics-consent">Include this technical information</span></label></div>
+        <div class="fields">
+          <label><span data-t="title">Title</span><input name="title" minlength="5" maxlength="120" required></label>
+          <label><span data-t="category">Category</span><select name="category"><option value="app" data-t="app">New app</option><option value="feature" data-t="feature">Feature request</option><option value="issue" data-t="issue">Software issue</option><option value="bug" data-t="bug">Bug report</option></select></label>
+        </div>
+        <p data-t="caution">Approved proposals may be public. Keep personal information out of your proposal and images.</p>
+        <label><span data-t="body">Describe the idea or problem</span><textarea name="body" minlength="15" maxlength="3000" rows="6" required></textarea></label>
+        <div class="fields">
+          <label><span data-t="contentLanguage">Language of your proposal</span><select name="language" required></select></label>
+          <label><span data-t="nickname">Nickname (optional)</span><input name="nickname" maxlength="40"></label>
+          <label><span data-t="email">Private email</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label><span data-t="file">Evidence (optional, PNG or JPEG up to 750 KB)</span><input name="image" type="file" accept="image/png,image/jpeg"></label>
+        </div>
+        <label class="check"><input name="notify" type="checkbox"><span data-t="notify">Email me about updates to this proposal</span></label>
+        <div id="submit-captcha"></div>
+        <button class="primary" data-t="send">Send verification code</button>
+      <p class="form-privacy"><a href="datenschutz.html" data-t="privacy" id="privacy-link">Privacy</a></p>
+      </form>
+    </section>
+    <section id="unsubscribe" class="surface" hidden>
+      <button id="unsubscribe-action" data-t="unsubscribe">Stop email updates</button>
+    </section>
+  </main>
+  <dialog id="vote-dialog">
+    <form id="vote-form">
+      <h2 id="vote-title"></h2>
+      <label><span data-t="email">Private email</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <div id="vote-captcha"></div>
+      <button class="primary" data-t="send">Send verification code</button>
+      <button class="close" type="button" data-t="cancel">Cancel</button>
+      <p role="status"></p>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog">
+    <form id="confirmation">
+      <h2 data-t="confirm">Confirm email</h2>
+      <p data-t="codeSent">Check your inbox. The verification code expires after 30 minutes.</p>
+      <label><span data-t="codeLabel">8-digit code</span><input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" required></label>
+      <button class="primary" data-t="confirm">Confirm email</button>
+      <button class="close" type="button" data-t="cancel">Cancel</button>
+      <p role="status"></p>
+    </form>
+  </dialog>
+  <footer class="tdf-foot"><span>© 2026 TDF Studio</span><a href="mailto:tdf.studio.official@gmail.com" data-t="contact">Contact</a><a href="datenschutz.html" data-t="privacy">Privacy</a><a href="impressum.html">Impressum</a><ul class="foot-social"><li><a href="https://www.youtube.com/@tdf.studio.official" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.6 15.1V8.9l5.8 3.1z"/></svg></a></li><li><a href="https://www.instagram.com/tdf.studio.official" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a></li><li><a href="https://www.facebook.com/tdf.studio.official" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></li><li><a href="https://www.tiktok.com/@tdf.studio.official" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.1c-1.5.1-2.8-.4-4-1.2v5.7c0 4.3-4.7 7-8.3 4.6-3.6-2.4-2.5-8.2 2.3-8.8v3.2c-2.3.4-2.4 3.4-.3 4 1.5.4 3.1-.6 3.1-2.3V3z"/></svg></a></li><li><a href="https://discord.gg/bnN8FGdEw9" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a></li></ul></footer>
+</body>
+</html>

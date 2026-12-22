@@ -1,0 +1,253 @@
+/* TDF Studio brand layer (December 2026): black metal, electric indigo, violet and magenta, satin platinum.
+   Loaded after studio.css / openlab.css. It only restyles; markup ids, data-t keys and scripts stay Codex's.
+   Brand reference: E:\TDF Stream\TDF_STUDIO_BRAND.md */
+:root {
+  --bg: #05050b; --card: #0d0e16; --surface: #0d0e16; --raised: #151622; --line: #262842;
+  --txt: #eef0fa; --text: #eef0fa; --mut: #a3aacb; --muted: #a3aacb;
+  --teal: #6f86ff;            /* TDF Labs: indigo */
+  --gold: #b48cff;            /* TDF Games: violet */
+  --violet: #e03cff;          /* TDF OpenLab: magenta */
+  --accent: #b48cff; --accent-text: #c9b8ff;
+  --blue: #2e46ff; --vio: #8240ff; --mag: #e03cff; --plat: #cfd5e3;
+  --rim: linear-gradient(90deg, #2e46ff, #8240ff 50%, #e03cff);
+  --rim-soft: linear-gradient(90deg, #2e46ff70, #8240ff44 50%, #e03cff70);
+  --metal: linear-gradient(180deg, #1b1c27 0%, #10111a 48%, #08090e 100%);
+}
+body { background: var(--bg); }
+:focus-visible { outline-color: #e03cff; }
+#sky { display: none; }
+
+/* navigation: the new TDF Studio mark */
+nav { background: linear-gradient(180deg, #05050bf2, #05050bc0); border-bottom-color: #ffffff12; }
+nav .brand img { width: 34px; height: auto; display: block; }
+nav ul a:hover, nav ul a[aria-current] { color: var(--txt); }
+.language, select[data-language] { background: var(--metal); border: 1px solid #34365a; color: var(--txt); border-radius: 10px; }
+
+/* hero: the Blender intro beside the slogan, over the studio backdrop */
+.hero { background: radial-gradient(55% 70% at 78% 40%, #2e46ff30, transparent 62%), radial-gradient(45% 60% at 96% 95%, #e03cff26, transparent 60%), url(../img/brand/backdrop.webp) center / cover, var(--bg); }
+.hero::before { display: none; }
+.hero h1 { font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1.02; letter-spacing: -.02em; overflow-wrap: break-word; hyphens: auto; }
+.hero-copy .lead { max-width: 34em; }
+.headline-line:last-child { color: transparent; background: linear-gradient(90deg, #6f86ff, #b48cff 45%, #e03cff); -webkit-background-clip: text; background-clip: text; }
+.hero-brand .studio { color: var(--mut); letter-spacing: .5em; }
+.brand-stage { position: relative; aspect-ratio: 1; width: min(100%, 580px); justify-self: center; }
+.brand-stage::before { content: ""; position: absolute; inset: 10%; border-radius: 50%; background: radial-gradient(closest-side, #8240ff44, #2e46ff1c 60%, transparent); filter: blur(30px); }
+.brand-stage video { position: relative; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: screen;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
+.brand-stage .replay { position: absolute; right: 0; bottom: 0; min-height: 44px; }
+
+/* buttons */
+.btn.primary, .sd .btn.primary { color: #fff; border: 1px solid transparent; background: linear-gradient(180deg, #ffffff30, #fff0 55%) padding-box, var(--rim) padding-box, var(--rim) border-box; box-shadow: inset 0 1px 0 #ffffff55, 0 10px 30px -12px #8240ffcc; }
+.btn.primary:hover { filter: brightness(1.1); }
+.btn.ghost { border: 1px solid transparent; background: var(--metal) padding-box, linear-gradient(90deg, #3a3d5a, #2b2d44 50%, #3a3d5a) border-box; box-shadow: inset 0 1px 0 #cfd5e32e; color: var(--txt); }
+.hero-social .btn { background: none; box-shadow: none; }
+
+/* black metal surfaces with the blue -> magenta rim */
+.card, .gcard, .division, .featured-product, .surface, .proposal, .release, .workflow, .hero .hero-copy + .workflow {
+  border: 1px solid transparent !important;
+  background: var(--metal) padding-box, linear-gradient(90deg, #2e46ff55, #2b2d44 42%, #2b2d44 58%, #e03cff55) border-box !important;
+  box-shadow: inset 0 1px 0 #cfd5e32b, inset 0 -26px 40px -32px #8240ffcc;
+}
+.card:hover, .gcard:hover, .division:hover { box-shadow: inset 0 1px 0 #cfd5e340, inset 0 -30px 46px -30px #e03cffee, 0 20px 50px -24px #8240ff99; }
+.division { border-radius: 16px; }
+.division + .division { border-inline-start: 1px solid transparent !important; }
+.ecosystem { gap: 14px; }
+.division.labs strong { color: #8fa1ff; } .division.games strong { color: #c4a6ff; } .division.openlab strong { color: #ee7bff; }
+.stat b { background: var(--rim); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat { border-inline-start-color: #2b2d48; }
+.label { color: #9fb0ff; }
+.chip.ok, .tag.live { background: linear-gradient(90deg, #2e46ff33, #e03cff33); border: 1px solid #8240ff88; color: #fff; }
+
+/* BassLab: the new family logo instead of the teal one */
+.bass .stage, .bass-stage { background: #07070f; }
+.bass svg.tab { opacity: .55; filter: hue-rotate(70deg) saturate(1.2); }
+
+/* StreamLab card (new) */
+.stream-card { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); text-decoration: none; color: var(--txt); border-radius: var(--radius); overflow: hidden; margin-top: 22px; }
+.stream-card .stage { position: relative; padding: clamp(18px, 3vw, 36px); background: radial-gradient(70% 80% at 30% 40%, #2e46ff33, transparent 60%), #07070f; display: grid; place-items: center; }
+.stream-card .tv { border-radius: 14px; padding: 9px; background: linear-gradient(180deg, #22232f, #07070c); box-shadow: inset 0 1px 0 #cfd5e340, 0 30px 70px -30px #2e46ffaa, 0 24px 60px -36px #e03cffaa; }
+.stream-card .tv img { display: block; border-radius: 8px; width: 100%; height: auto; }
+.stream-card .info { padding: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.stream-card .info img.lockup { width: min(320px, 90%); height: auto; }
+.stream-card .info p { color: var(--mut); margin: 0; }
+.stream-card .price { font-weight: 800; font-size: 1.5rem; }
+.stream-card .price small { display: block; color: var(--mut); font-size: .8rem; font-weight: 600; }
+@media (max-width: 860px) { .stream-card { grid-template-columns: minmax(0, 1fr); } }
+
+/* OpenLab page */
+#wall h2, .proposal-card > p:last-child a, #wall .proposal-card h3 a:hover { color: #c4a6ff; }
+[data-status="Released"] .status-pill { background: linear-gradient(90deg, #2e46ff33, #e03cff33); border-color: #8240ff99; color: #fff; }
+[data-status="Under Review"] .status-pill { background: #1b1d33; border-color: #3d4380; color: #b9c3ff; }
+.hero h1 span { color: transparent; background: linear-gradient(90deg, #8fa1ff, #e03cff); -webkit-background-clip: text; background-clip: text; }
+.workflow-marker { border-color: #8240ff !important; box-shadow: 0 0 12px #8240ff88; }
+#service-status { border: 1px solid #8240ff66; background: linear-gradient(90deg, #2e46ff18, #e03cff14); }
+button, .button { border-radius: 10px; }
+.button.primary, button[type=submit] { color: #fff; border: 1px solid transparent; background: linear-gradient(180deg, #ffffff30, #fff0 55%) padding-box, var(--rim) padding-box, var(--rim) border-box; }
+
+@media (prefers-reduced-motion: reduce) { .brand-stage video { display: none; } .brand-stage { background: url(../img/brand/tdf-intro-end.jpg) center / contain no-repeat; } }
+
+@media (max-width: 860px) {
+  .hero-layout { grid-template-columns: minmax(0, 1fr); }
+  .brand-stage { width: min(100%, 420px); }
+  .hero-cta { flex-wrap: wrap; }
+  .hero h1 { font-size: clamp(2rem, 9.5vw, 3rem); }
+}
+
+/* social links and footer (Dec 2026: Facebook, Instagram, TikTok, YouTube, Discord) */
+.social a, .foot-social a { border: 1px solid transparent !important; background: var(--metal) padding-box, linear-gradient(90deg, #34365a, #2b2d44) border-box !important; color: var(--mut); box-shadow: inset 0 1px 0 #cfd5e322; }
+.social a:hover, .foot-social a:hover { color: #fff; background: var(--metal) padding-box, var(--rim) border-box !important; box-shadow: 0 8px 24px -10px #8240ffcc; }
+.social { flex-wrap: wrap; }
+footer.tdf-foot { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px 28px; border-block-start: 1px solid #ffffff12; }
+.foot-brand { display: flex; align-items: center; gap: 10px; color: var(--mut); }
+.foot-brand img { width: 22px; height: auto; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: center; }
+.foot-social { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.foot-social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; }
+.foot-social svg { width: 17px; height: 17px; }
+@media (max-width: 860px) { footer.tdf-foot { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } }
+
+/* download buttons of the games: one TDF style instead of a different colour per game */
+.btn.dlb { color: #fff !important; border: 1px solid transparent; background: linear-gradient(180deg, #ffffff30, #fff0 55%) padding-box, var(--rim) padding-box, var(--rim) border-box !important; box-shadow: inset 0 1px 0 #ffffff55, 0 10px 26px -12px #8240ffcc; }
+.btn.dlb:hover { filter: brightness(1.1); }
+.foot-links a { color: var(--mut); text-decoration: none; font-size: .8rem; }
+.foot-links a:hover { color: #fff; }
+
+/* BassLab card: like the StreamLab card, the app on a PC display with a stand */
+.bass-card { margin-top: 0; }
+.bass-card .stage { padding-bottom: clamp(34px, 4vw, 54px); }
+.monitor { position: relative; }
+.monitor::after { content: ""; position: absolute; left: 50%; bottom: -34px; width: 22%; height: 34px; transform: translateX(-50%); background: linear-gradient(180deg, #1c1d29, #0a0a10); clip-path: polygon(38% 0, 62% 0, 70% 78%, 100% 80%, 100% 100%, 0 100%, 0 80%, 30% 78%); box-shadow: 0 10px 30px -10px #8240ff88; }
+.bass-card .platform { color: var(--mut); margin: 0; font-size: .85rem; font-weight: 600; }
+.bass-card .more { color: #c9b8ff; font-weight: 700; }
+.bass-card #tabsvg { display: none !important; }
+.stream-card .platform { color: var(--mut); margin: 0; font-size: .85rem; font-weight: 600; }
+.stream-card .more { color: #c9b8ff; font-weight: 700; }
+
+/* TDF Labs / Games / OpenLab: their own marks instead of the word "TDF" */
+.div-title { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; }
+.div-title img { height: 30px; width: auto; filter: drop-shadow(0 4px 10px #8240ff66); }
+.div-label { display: inline-flex; align-items: center; gap: 8px; }
+.div-label img { height: 22px; width: auto; }
+
+/* PianoLab (20 Dec 2026): same card as BassLab / StreamLab, the falling-notes animation on a screen, "Coming soon" */
+.piano-card { margin-top: 14px; }
+.piano-card .piano-screen { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; }
+.piano-card .piano-screen svg.anim { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); border-radius: 8px;
+  background: radial-gradient(60% 70% at 30% 20%, #2e46ff2e, transparent 65%), radial-gradient(50% 60% at 85% 90%, #e03cff22, transparent 60%), #06060d; }
+.piano-card svg line { stroke: #1a1b33; }
+.piano-card #pnGrad stop:first-child { stop-color: #aab6ff; } .piano-card #pnGrad stop:last-child { stop-color: #2e46ff; }
+.piano-card #pnGrad2 stop:first-child { stop-color: #f0a8ff; } .piano-card #pnGrad2 stop:last-child { stop-color: #8240ff; }
+.piano-card .pn { filter: drop-shadow(0 0 6px #5b73ffcc); } .piano-card .pn.blk { filter: drop-shadow(0 0 6px #e03cffaa); }
+.piano-card .pk-w { fill: #e6e9f5; stroke: #07070d; } .piano-card .pk-w.on { fill: #8fa0ff; }
+.piano-card .pk-b { fill: #10111b; stroke: #07070d; } .piano-card .pk-b.on { fill: #b45cff; }
+.piano-card svg rect[fill="#7CA8FF"] { fill: url(#pnGrad); filter: drop-shadow(0 0 8px #8240ffcc) !important; }
+.tag.soon { color: #fff; background: linear-gradient(90deg, #2e46ff26, #e03cff26); border: 1px dashed #b48cff99; }
+.piano-card .chips { margin-top: 4px; }
+
+/* PianoLab card as a link with a real screenshot (20 Dec 2026) */
+.piano-card .more { color: #c9b8ff; font-weight: 700; }
+.piano-card .stage { padding-bottom: clamp(34px, 4vw, 54px); }
+
+/* Logo menu: the three petals of the hero logo open Labs, Games and OpenLab (Dec 2026) */
+.brand-stage .petals { position: absolute; left: 23.70%; top: 1.806%; width: 52.82%; height: 65.32%; pointer-events: none; z-index: 1;
+  -webkit-mask: none; }
+.brand-stage .petals img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; mix-blend-mode: screen; transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s, opacity .35s; will-change: transform; }
+.brand-stage.menu-on .petals img.on { opacity: 1; filter: brightness(1.15) drop-shadow(0 0 20px var(--c)); }
+.brand-stage video { transition: opacity .4s, filter .35s; }
+.brand-stage.menu-on.pick video { filter: brightness(.72) saturate(.8); }
+.brand-stage.warping video { opacity: 0; }
+.brand-stage.warping .petals img { opacity: 1; mix-blend-mode: normal; filter: none; }
+.brand-stage.warping .plabel, .brand-stage.warping .replay { opacity: 0 !important; }
+.plabel { position: absolute; z-index: 2; display: block; width: max-content; max-width: 10.5em; color: #fff; text-decoration: none; font-weight: 800; font-size: clamp(1.15rem, 1.9vw, 1.6rem); line-height: 1.05; letter-spacing: -.01em; text-shadow: 0 2px 16px #000c;
+  opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .5s, transform .5s, text-shadow .3s; }
+.brand-stage.menu-on .plabel { opacity: 1; transform: none; pointer-events: auto; }
+.brand-stage.menu-on .plabel.games { transition-delay: .12s; } .brand-stage.menu-on .plabel.openlab { transition-delay: .24s; }
+.plabel i { display: inline-block; width: .42em; height: .42em; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); margin: 0 .32em .08em; vertical-align: middle; }
+.plabel small { display: block; margin-top: 6px; font-weight: 600; font-size: .5em; line-height: 1.35; letter-spacing: .01em; color: #c3c8e6; }
+.plabel.on { text-shadow: 0 0 22px var(--c), 0 2px 16px #000c; }
+.brand-stage.menu-on.pick .plabel:not(.on) { opacity: .45; }
+.plabel:focus-visible { outline: 2px solid var(--c); outline-offset: 6px; border-radius: 6px; }
+.plabel.labs { --c: #4f68ff; right: 78.5%; top: 36%; text-align: right; }
+.plabel.games { --c: #e03cff; left: 63%; top: 7%; }
+.plabel.openlab { --c: #cfd5e3; left: 78.5%; top: 36%; }
+.petal-labs { --c: #2e46ff; } .petal-games { --c: #e03cff; } .petal-openlab { --c: #cfd5e3; }
+.warp-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; z-index: 60; }
+.warp-flash { position: fixed; inset: 0; pointer-events: none; z-index: 61; opacity: 0; }
+@keyframes warpInX { from { transform: translateX(-12vw); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes warpInY { from { transform: translateY(14vh); opacity: 0; } to { transform: none; opacity: 1; } }
+.warp-in-x { animation: warpInX .8s cubic-bezier(.15,.85,.25,1) both; }
+.warp-in-y { animation: warpInY .8s cubic-bezier(.15,.85,.25,1) both; }
+html.warp-arrive main, html.warp-arrive #main { opacity: 0; }
+html.intro-seen .brand-stage .plabel { transition-delay: 0s !important; }
+/* Labs and Games on their own pages (Dec 2026) */
+.page-main > section:first-child { padding-block-start: clamp(118px, 13vw, 160px); }
+.page-main > #games:first-child { border-block-start: 0; }
+@media (max-width: 1180px) { .plabel { font-size: clamp(1rem, 1.7vw, 1.3rem); max-width: 8.5em; } }
+@media (max-width: 860px) {
+  .plabel.labs { right: auto; left: 0; top: 70%; text-align: left; }
+  .plabel.openlab { left: auto; right: 0; top: 70%; text-align: right; }
+  .plabel.labs i, .plabel.openlab i { display: none; }
+  .plabel small { display: none; }
+  .plabel { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .brand-stage .petals img { display: none; } }
+
+#navlist a[aria-current="page"] { color: #fff; }
+
+/* Contact: "Let's talk" on the left, social media on the right; footer without repeats (Dec 2026) */
+.contact .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: center; gap: 34px 64px; }
+.contact .talk { display: grid; gap: 11px; justify-items: start; }
+.contact .follow { display: grid; gap: 12px; justify-items: start; }
+.contact .follow h3 { margin: 0; font-size: clamp(1.2rem, 1.8vw, 1.5rem); }
+.contact .follow p { margin: 0; color: var(--mut); font-size: .92rem; max-width: 28em; }
+.contact .social { grid-column: auto; grid-row: auto; margin: 6px 0 4px; gap: 12px; }
+.contact .social a { width: 58px; height: 58px; border-radius: 14px; }
+.contact .social svg { width: 26px; height: 26px; }
+.discord-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 12px 22px; text-decoration: none; font-weight: 700; }
+.discord-cta svg { width: 22px; height: 22px; flex: none; }
+footer.tdf-foot.no-social { grid-template-columns: auto minmax(0, 1fr); }
+footer.tdf-foot.no-social .foot-links { justify-content: flex-end; }
+@media (max-width: 860px) {
+  .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+  footer.tdf-foot.no-social { grid-template-columns: minmax(0, 1fr); }
+  footer.tdf-foot.no-social .foot-links { justify-content: center; }
+}
+
+/* "Welcome to Labs / Games / OpenLab" at the top of each section page (Dec 2026) */
+.welcome { display: flex; align-items: center; gap: clamp(14px, 2vw, 24px); padding-block: clamp(130px, 14vw, 176px) clamp(10px, 2vw, 24px); }
+.welcome img { width: clamp(42px, 5vw, 60px); height: auto; filter: drop-shadow(0 0 18px #8240ff88); }
+.welcome h1, .welcome .welcome-title { margin: 0; font-size: clamp(2.5rem, 6.4vw, 5.2rem); line-height: 1; letter-spacing: -.025em; font-weight: 800; color: #fff; }
+.welcome em { font-style: normal; color: transparent; background: linear-gradient(90deg, #8fa1ff, #c4a6ff 45%, #e03cff); -webkit-background-clip: text; background-clip: text; }
+.page-main > .welcome + section { padding-block-start: clamp(56px, 6vw, 90px); }
+.welcome.openlab { max-width: 1240px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 40px); padding-block: clamp(8px, 2vw, 28px) clamp(28px, 3.5vw, 44px); }
+
+/* Games page: every game as a wide card, like the apps on the Labs page (Dec 2026) */
+.page-main .ggrid { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 22px; }
+.page-main .gcard { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.page-main .gcard .phone, .page-main #star-dice .phone { height: clamp(300px, 24vw, 360px); padding: clamp(16px, 2vw, 26px); background: radial-gradient(70% 80% at 30% 40%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%), #07070f; }
+.page-main .gcard > div:last-child { justify-content: center; padding: clamp(20px, 2.6vw, 36px); }
+.page-main .gcard h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin: 12px 0 6px; }
+.page-main .gcard .platform { font-size: .85rem; }
+.page-main .gcard .desc { font-size: .94rem; line-height: 1.6; max-width: 34em; }
+.page-main .gcard .dl { align-self: flex-start; }
+.contact .talk .discord-cta { margin-top: 10px; }
+@media (max-width: 860px) {
+  .page-main .gcard { grid-template-columns: minmax(0, 1fr); }
+  .page-main .gcard .phone { height: 340px; }
+}
+/* Star Dice on the Games page: as compact as the Labs cards */
+@media (min-width: 861px) {
+  .page-main .card.sd { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .page-main .sd .stage { min-height: 0; }
+  .page-main .sd .info { padding: clamp(20px, 2.6vw, 36px); }
+  .page-main .sd h3 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); margin: 10px 0 4px; }
+  .page-main .sd .desc { font-size: .94rem; margin: 3px 0 14px; }
+  .page-main .sd .worlds img { width: 44px; height: 72px; }
+  .page-main .sd .play-trailer { margin-top: 12px !important; }
+  .page-main .sd .chips { margin-top: 12px !important; }
+}
+.page-main #star-dice { align-items: stretch; }
+.page-main #star-dice .phone { height: auto; min-height: clamp(300px, 24vw, 360px); }
+.page-main #star-dice .phone .scr { height: clamp(270px, 22vw, 330px); }
+@media (max-width: 860px) { .page-main #star-dice .phone { min-height: 340px; } }

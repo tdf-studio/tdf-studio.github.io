@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/
+.supabase/
+node_modules/
+.local-test/
+
+# Interno – ne objavljuje se na GitHub Pages
+docs/
+tests/
+supabase/
+support-integration/
+_brand_preview/
+_brand_preview_backup_*/

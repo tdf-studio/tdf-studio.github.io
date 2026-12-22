@@ -65,12 +65,30 @@ td:first-child{font-weight:700;width:36%}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 @media (max-width:640px){.games{grid-template-columns:1fr}ol.steps>li{padding-left:64px}nav .links{gap:16px}nav .links a{font-size:14px}nav .bt{display:none}}
 </style>
+<style>/* TDF Studio look (Dec 2026) */
+:root{--bg:#05050b;--card:#10111a;--line:#262842;--txt:#EEF0FA;--mut:#9EA5C8;--teal:#a99bff;--blue:#8fa1ff;--metal:linear-gradient(180deg,#1b1c27,#10111a 48%,#08090e);--rim:linear-gradient(90deg,#2e46ff,#8240ff 50%,#e03cff)}
+body{background:radial-gradient(55% 45% at 85% -8%,#2e46ff33,transparent 62%),radial-gradient(45% 40% at 0% 6%,#e03cff1f,transparent 60%),var(--bg)}
+a{color:#c9b8ff}
+nav{background:linear-gradient(180deg,#05050bf2,#05050bc8);border-bottom-color:#ffffff12}
+nav .wrap{max-width:1240px}
+nav a.brand{letter-spacing:.04em;font-weight:800}
+nav a.brand img{height:32px;width:auto}
+h1{background:linear-gradient(90deg,#fff 30%,#c4a6ff 70%,#e03cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs a,ol.steps>li,.g,h2 .ic{border:1px solid transparent;background:var(--metal) padding-box,linear-gradient(90deg,#2e46ff55,#2b2d44 42%,#2b2d44 58%,#e03cff55) border-box;box-shadow:inset 0 1px 0 #cfd5e32b}
+.tabs a:hover{background:var(--metal) padding-box,var(--rim) border-box;box-shadow:0 12px 30px -14px #8240ffcc}
+ol.steps>li:before{background:var(--rim);color:#fff;box-shadow:0 0 14px #8240ff88}
+ol.steps.ios>li:before{background:linear-gradient(135deg,#6f86ff,#2e46ff);color:#fff}
+.k{background:#151627;border-color:#2f3256}
+.tdf-mini-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;max-width:1240px;margin:50px auto 0;padding:26px clamp(18px,4vw,40px) 40px;border-top:1px solid #ffffff12;color:#9EA5C8;font-size:.82rem;text-align:left}
+.tdf-mini-foot nav{all:unset;display:flex;flex-wrap:wrap;gap:6px 20px}
+.tdf-mini-foot a{color:#9EA5C8;text-decoration:none}.tdf-mini-foot a:hover{color:#fff}
+</style>
 </head>
 <body>
 <nav>
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/tdf.svg" alt="" width="40" height="24"><span class="bt">TDF STUDIO</span></a>
-    <div class="links"><a href="./#games">Games</a><a href="#android">Android</a><a href="#ios">iPhone</a><a href="#problems">Help</a></div>
+    <a class="brand" href="index.html"><img src="img/brand/tdf-mark.webp" alt="" width="28" height="34"><span class="bt">TDF STUDIO</span></a>
+    <div class="links"><a href="index.html">Home</a><a href="games.html">TDF Games</a><a href="#android">Android</a><a href="#ios">iPhone</a><a href="#problems">Help</a></div>
   </div>
 </nav>
 
@@ -180,6 +198,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0;color:var
   <div class="box info"><b>Still stuck?</b>Write to us with a screenshot of the message and your phone model: <a href="mailto:tdf.studio.official@gmail.com">tdf.studio.official@gmail.com</a></div>
 </section>
 </main>
-<footer>© 2026 TDF Studio · <a href="./">Back to the homepage</a></footer>
+<footer class="tdf-mini-foot"><span>© 2026 TDF Studio</span><nav aria-label="TDF Studio"><a href="index.html">Home</a><a href="labs.html">TDF Labs</a><a href="games.html">TDF Games</a><a href="openlab.html">TDF OpenLab</a><a href="datenschutz.html">Privacy</a><a href="impressum.html">Impressum</a></nav></footer>
 </body>
 </html>
