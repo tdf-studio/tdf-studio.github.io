@@ -160,7 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
         <a class="btn primary" href="#price" data-i="ctaTry">24 Stunden kostenlos testen</a>
         <a class="btn ghost" href="#features" data-i="ctaMore">Alle Funktionen ↓</a>
       </div>
-      <div class="facts"><span><b>3,99 €</b> <span data-i="once">einmalig</span></span><span data-i="noSub">Kein Abo</span><span data-i="noAds">Keine Werbung, kein Tracking</span><span data-i="langs14">14 Sprachen</span></div>
+      <div class="facts"><span><b>3,99 €</b> <span data-i="once">einmalig</span></span><span data-i="noSub">Kein Abo</span><span data-i="noAds">Keine Werbung, kein Tracking</span><span data-i="langs14">14 Sprachen</span><span id="installs" hidden></span></div>
     </div>
     <img class="tv" src="../img/brand/sl-home.webp" alt="StreamLab Startseite" width="1444" height="871" fetchpriority="high">
   </div>
@@ -304,7 +304,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <p>Du kannst den Kauf innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Eine formlose E-Mail an <a href="mailto:tdf.studio.official@gmail.com">tdf.studio.official@gmail.com</a> genügt. Wir erstatten den vollen Betrag über die ursprüngliche Zahlungsart, spätestens 14 Tage nach Eingang des Widerrufs. Mit der Erstattung wird die Freischaltung auf dem Gerät wieder aufgehoben.</p>
 <h2>Datenschutz</h2>
 <p>StreamLab enthält keine Werbung, kein Tracking und keine Analyse.</p>
-<p><b>Testphase und Lizenz:</b> Beim Start und danach alle 10 Minuten sendet StreamLab eine pseudonyme Geräte-ID an unseren Lizenzserver. Das ist ein einweg-verschlüsselter Code, der aus der Kennung deines Geräts abgeleitet wird; deine Identität lässt sich daraus nicht ablesen. Gespeichert werden nur dieser Code, Zeitpunkt der ersten und letzten Nutzung sowie bei einem Kauf der Kaufzeitpunkt und die Stripe-Sitzungsnummer (Art. 6 Abs. 1 lit. b und f DSGVO). Der Server wird von Supabase in Frankfurt (EU) betrieben. Die Daten werden spätestens 24 Monate nach der letzten Nutzung gelöscht.</p>
+<p><b>Testphase und Lizenz:</b> Beim Start und danach alle 10 Minuten sendet StreamLab eine pseudonyme Geräte-ID an unseren Lizenzserver. Das ist ein einweg-verschlüsselter Code, der aus der Kennung deines Geräts abgeleitet wird; deine Identität lässt sich daraus nicht ablesen. Gespeichert werden nur dieser Code, Zeitpunkt der ersten und letzten Nutzung sowie bei einem Kauf der Kaufzeitpunkt und die Stripe-Sitzungsnummer (Art. 6 Abs. 1 lit. b und f DSGVO). Der Server wird von Supabase in Frankfurt (EU) betrieben. Die Daten werden spätestens 24 Monate nach der letzten Nutzung gelöscht. Auf dieser Seite zeigen wir daraus nur die Gesamtzahl der Installationen, einmal täglich aktualisiert.</p>
 <p><b>Zahlung:</b> Die Zahlung wickelt Stripe Payments Europe Ltd. ab; dabei gilt die <a href="https://stripe.com/de/privacy" rel="noopener">Datenschutzerklärung von Stripe</a>. Wir erhalten keine Kartendaten.</p>
 <p><b>Dein IPTV-Zugang</b> wird nur verschlüsselt auf deinem Gerät gespeichert und nie an uns übertragen.</p>
 <p><b>Dienste in der App:</b> Für Wetter, Radio und Schauspielerseiten ruft die App öffentliche Dienste direkt auf (MET Norway, OpenStreetMap Nominatim, Radio Browser, Wikidata/Wikipedia). Dabei sehen diese Dienste deine IP-Adresse.</p>
@@ -338,7 +338,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <p>You can withdraw from the purchase within 14 days without giving a reason. A short email to <a href="mailto:tdf.studio.official@gmail.com">tdf.studio.official@gmail.com</a> is enough. We refund the full amount to the original payment method no later than 14 days after receiving it, and the device licence is removed.</p>
 <h2>Privacy</h2>
 <p>StreamLab contains no advertising, tracking or analytics.</p>
-<p><b>Trial and licence:</b> At start and every 10 minutes, StreamLab sends a pseudonymous device ID to our licence server. It is a one-way encrypted code derived from your device's identifier; your identity cannot be read from it. We store only this code, the time of first and last use and, after a purchase, the purchase time and the Stripe session number (Art. 6(1)(b) and (f) GDPR). The server is run by Supabase in Frankfurt (EU). The data is deleted no later than 24 months after the last use.</p>
+<p><b>Trial and licence:</b> At start and every 10 minutes, StreamLab sends a pseudonymous device ID to our licence server. It is a one-way encrypted code derived from your device's identifier; your identity cannot be read from it. We store only this code, the time of first and last use and, after a purchase, the purchase time and the Stripe session number (Art. 6(1)(b) and (f) GDPR). The server is run by Supabase in Frankfurt (EU). The data is deleted no later than 24 months after the last use. On this page we show only the total number of installations from it, updated once a day.</p>
 <p><b>Payment</b> is processed by Stripe Payments Europe Ltd. under the <a href="https://stripe.com/privacy" rel="noopener">Stripe privacy policy</a>. We never receive card details.</p>
 <p><b>Your IPTV login</b> is stored only encrypted on your device and is never sent to us.</p>
 <p><b>Services in the app:</b> for weather, radio and actor pages the app contacts public services directly (MET Norway, OpenStreetMap Nominatim, Radio Browser, Wikidata/Wikipedia), which see your IP address.</p>
@@ -355,7 +355,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <p>StreamLab ne prodaje i ne posreduje TV kanale, filmove, serije ni IPTV pretplate. Koristiš vlastiti pristup svog IPTV pružatelja i sam si odgovoran za pravo korištenja sadržaja.</p>
 <h2>Kupnja, odustanak i privatnost</h2>
 <p>Nakon probe StreamLab pokazuje QR kod za plaćanje preko Stripea, a TV se otključa za nekoliko sekundi. Kupnja vrijedi samo za taj uređaj i ne može se prenijeti na druge uređaje; za drugi TV potrebna je nova kupnja. Od kupnje možeš odustati u roku od 14 dana bez navođenja razloga, dovoljan je e-mail na <a href="mailto:tdf.studio.official@gmail.com">tdf.studio.official@gmail.com</a>; vraćamo cijeli iznos.</p>
-<p>Aplikacija nema reklama ni praćenja. Za probu i licencu šalje samo pseudonimni, jednosmjerno šifrirani ID uređaja na naš poslužitelj u Frankfurtu (Supabase, EU); podaci se brišu najkasnije 24 mjeseca nakon zadnjeg korištenja. Plaćanje obrađuje Stripe, mi ne vidimo podatke kartice. Tvoj IPTV pristup ostaje šifriran samo na uređaju. Mjerodavna je njemačka verzija.</p>
+<p>Aplikacija nema reklama ni praćenja. Za probu i licencu šalje samo pseudonimni, jednosmjerno šifrirani ID uređaja na naš poslužitelj u Frankfurtu (Supabase, EU); podaci se brišu najkasnije 24 mjeseca nakon zadnjeg korištenja. Na ovoj stranici iz njih prikazujemo samo ukupan broj instalacija, osvježen jednom dnevno. Plaćanje obrađuje Stripe, mi ne vidimo podatke kartice. Tvoj IPTV pristup ostaje šifriran samo na uređaju. Mjerodavna je njemačka verzija.</p>
 <h2>Impressum</h2>
 <div class="box">
 <p>TDF Studio<br>Damir Kraljic<br>Hummelsbütteler Markt 19<br>22339 Hamburg</p>
@@ -426,6 +426,20 @@ function show(l){
 document.querySelectorAll(".langsel").forEach(function(x){x.addEventListener("change",function(){if(location.hash.slice(1)===x.value)show(x.value);else location.hash=x.value})});
 window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(langs.indexOf(h)>=0)show(h)});
 show(location.hash.slice(1));
+// install counter: one total from our licence server, updated once a day (only the number, nothing per device)
+var INST={de:"{n}× installiert",en:"Installed {n}×",hr:"Instalirano {n}×",es:"Instalado {n}×",fr:"Installé {n}×",it:"Installato {n}×",pt:"Instalado {n}×",pl:"Zainstalowano {n}×",nl:"{n}× geïnstalleerd",tr:"{n} kez yüklendi",sr:"Instalirano {n}×",bs:"Instalirano {n}×",sl:"Nameščeno {n}×",ru:"Установок: {n}"},
+    instN=0,instEl=document.getElementById("installs");
+function instShow(){if(!instEl||instN<1)return;var l=document.documentElement.lang,t=INST[l]||INST.en,num;
+  try{num=instN.toLocaleString(l)}catch(e){num=String(instN)}
+  instEl.innerHTML=t.replace("{n}","<b>"+num+"</b>");instEl.hidden=false;}
+function instSet(n){n=Math.floor(Number(n));if(n>0){instN=n;instShow();}}
+try{var c=JSON.parse(localStorage.getItem("streamlab-installs")||"null");if(c&&c.n)instSet(c.n);
+  if(!c||Date.now()-c.t>6*3600e3)throw 0;}catch(e){
+  fetch("https://ebknefmiavymroqfjcnj.supabase.co/functions/v1/streamlab-stats").then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(d&&d.installs>0){instSet(d.installs);try{localStorage.setItem("streamlab-installs",JSON.stringify({n:d.installs,t:Date.now()}))}catch(e){}}
+  }).catch(function(){});}
+window.addEventListener("hashchange",instShow);
+document.querySelectorAll(".langsel").forEach(function(x){x.addEventListener("change",function(){setTimeout(instShow,0)})});
 var figs=document.querySelectorAll("#stage figure"),btns=document.querySelectorAll("#thumbs button"),i=0,timer;
 function pick(k){figs.forEach(function(f){f.classList.toggle("on",f.dataset.k===k)});btns.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});}
 btns.forEach(function(b,ix){b.addEventListener("click",function(){clearInterval(timer);i=ix;pick(b.dataset.k)})});

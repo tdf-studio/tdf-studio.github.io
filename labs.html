@@ -104,6 +104,7 @@
       <div class="info">
         <img class="lockup" src="img/brand/streamlab-lockup.webp" alt="StreamLab" width="900" height="221">
         <span class="tag live" data-t="slAvailable">Available on Fire TV</span>
+        <span class="tag" id="sl-installs" style="color:#c4a6ff;margin-left:6px" hidden></span>
         <p class="platform">Fire TV · Android TV</p>
         <p class="desc" data-t="slDesc">IPTV player for Fire TV: set up from your phone by QR code, smart sorting by genre, language and country, actor pages, weather, radio and a screensaver. 14 languages.</p>
         <span class="more"><span data-t="slDiscover">Discover StreamLab</span> <span>→</span></span>
@@ -125,6 +126,19 @@
 function set(id){tabs.forEach(function(a){a.classList.toggle('on',a.dataset.cat===id)})}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.id)})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('.cat-group').forEach(function(g){io.observe(g)});set('music');})();
+</script>
+<script>
+// StreamLab install counter: one total from the licence server, updated once a day (nothing per device)
+(function(){var el=document.getElementById('sl-installs');if(!el)return;
+var INST={de:"{n}× installiert",en:"Installed {n}×",hr:"Instalirano {n}×",es:"Instalado {n}×",fr:"Installé {n}×",it:"Installato {n}×",pt:"Instalado {n}×",pl:"Zainstalowano {n}×",nl:"{n}× geïnstalleerd",tr:"{n} kez yüklendi",sr:"Instalirano {n}×",bs:"Instalirano {n}×",sl:"Nameščeno {n}×",ru:"Установок: {n}"},n=0;
+function show(){if(n<1)return;var l=document.documentElement.lang||'en',num;try{num=n.toLocaleString(l)}catch(e){num=String(n)}
+  el.innerHTML=(INST[l]||INST.en).replace("{n}","<b>"+num+"</b>");el.hidden=false;}
+function set(v){v=Math.floor(Number(v));if(v>0){n=v;show();}}
+document.addEventListener('tdf-language',show);document.addEventListener('DOMContentLoaded',show);
+try{var c=JSON.parse(localStorage.getItem('streamlab-installs')||'null');if(c&&c.n)set(c.n);if(!c||Date.now()-c.t>6*3600e3)throw 0;}catch(e){
+  fetch('https://ebknefmiavymroqfjcnj.supabase.co/functions/v1/streamlab-stats').then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(d&&d.installs>0){set(d.installs);try{localStorage.setItem('streamlab-installs',JSON.stringify({n:d.installs,t:Date.now()}))}catch(e){}}}).catch(function(){});}
+})();
 </script>
 <script type="module" src="assets/studio.mjs"></script>
 <script type="module" src="assets/tdf-warp.mjs"></script>
