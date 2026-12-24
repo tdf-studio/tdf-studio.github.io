@@ -104,7 +104,7 @@
       <div class="info">
         <img class="lockup" src="img/brand/streamlab-lockup.webp" alt="StreamLab" width="900" height="221">
         <span class="tag live" data-t="slAvailable">Available on Fire TV</span>
-        <span class="tag" id="sl-installs" style="color:#c4a6ff;margin-left:6px" hidden></span>
+        <span class="tag" id="sl-installs" style="color:#c4a6ff" hidden></span>
         <p class="platform">Fire TV · Android TV</p>
         <p class="desc" data-t="slDesc">IPTV player for Fire TV: set up from your phone by QR code, smart sorting by genre, language and country, actor pages, weather, radio and a screensaver. 14 languages.</p>
         <span class="more"><span data-t="slDiscover">Discover StreamLab</span> <span>→</span></span>
@@ -132,7 +132,7 @@ document.querySelectorAll('.cat-group').forEach(function(g){io.observe(g)});set(
 (function(){var el=document.getElementById('sl-installs');if(!el)return;
 var INST={de:"{n}× installiert",en:"Installed {n}×",hr:"Instalirano {n}×",es:"Instalado {n}×",fr:"Installé {n}×",it:"Installato {n}×",pt:"Instalado {n}×",pl:"Zainstalowano {n}×",nl:"{n}× geïnstalleerd",tr:"{n} kez yüklendi",sr:"Instalirano {n}×",bs:"Instalirano {n}×",sl:"Nameščeno {n}×",ru:"Установок: {n}"},n=0;
 function show(){if(n<1)return;var l=document.documentElement.lang||'en',num;try{num=n.toLocaleString(l)}catch(e){num=String(n)}
-  el.innerHTML=(INST[l]||INST.en).replace("{n}","<b>"+num+"</b>");el.hidden=false;}
+  el.innerHTML="<span>"+(INST[l]||INST.en).replace("{n}","<b>"+num+"</b>")+"</span>";el.hidden=false;}
 function set(v){v=Math.floor(Number(v));if(v>0){n=v;show();}}
 document.addEventListener('tdf-language',show);document.addEventListener('DOMContentLoaded',show);
 try{var c=JSON.parse(localStorage.getItem('streamlab-installs')||'null');if(c&&c.n)set(c.n);if(!c||Date.now()-c.t>6*3600e3)throw 0;}catch(e){
