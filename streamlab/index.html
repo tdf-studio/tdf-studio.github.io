@@ -514,7 +514,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(fun
     var text=[p.title,p.version,p.body].join(" ");
     if(p.product!=="streamlab"&&!/\/streamlab\b/i.test(p.evidence||"")&&!/streamlab/i.test(text))return null;
     var m=String(p.version||"").match(/\d+\.\d+(?:\.\d+)?/)||String(p.title||"").match(/\d+\.\d+(?:\.\d+)?/)||String(p.body||"").match(/\d+\.\d+(?:\.\d+)?/);
-    var lines=String(p.body||"").split(/\n+/).map(function(x){return x.trim()}).filter(Boolean),items=[],intro=[];
+    var lines=String(p.body||"").replace(/\s*•\s*/g,"\n• ").split(/\n+/).map(function(x){return x.trim()}).filter(Boolean),items=[],intro=[];
     lines.forEach(function(x){if(/^[•\-*–]\s*/.test(x))items.push(x.replace(/^[•\-*–]\s*/,""));else if(!/^streamlab\s+v?\d/i.test(x))intro.push(x)});
     if(!items.length)items=intro,intro=[];
     var title=String(p.title||"").replace(/^(streamlab\s*)?(update\s*)?v?\d+\.\d+(\.\d+)?\s*[–—:\-]?\s*/i,"")||intro.shift()||"StreamLab update";
