@@ -126,6 +126,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 .dlcode .dlk{font-size:.74rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#c9b8ff}
 .dlcode b{font-size:clamp(2.6rem,6vw,3.6rem);line-height:1.05;letter-spacing:.06em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 24px #8240ff99}
 .dlcode a{font-size:.85rem;font-weight:700}
+.dlcode .dlalt{margin-top:10px;padding-top:12px;border-top:1px solid #ffffff1f;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.74rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#9ea5c8}
+.dlcode .dlalt strong{font-size:1.5rem;letter-spacing:.06em;color:#fff;font-variant-numeric:tabular-nums;text-transform:none}
 .dlsteps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
 .dlsteps li{counter-increment:s;position:relative;padding:14px 16px 14px 60px;border-radius:14px;background:var(--metal) padding-box,linear-gradient(90deg,#2e46ff44,#2b2d44 45%,#2b2d44) border-box;border:1px solid transparent}
 .dlsteps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:.9rem;color:#fff;background:var(--rim);box-shadow:0 6px 16px -6px #8240ffcc}
@@ -268,13 +270,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     <div class="dl">
       <div class="dlcode">
         <span class="dlk" data-i="iCodeLabel">Downloader-Code</span>
-        <b>4200005</b>
-        <a href="https://aftv.news/4200005">aftv.news/4200005</a>
+        <b>8172682</b>
+        <a href="https://aftv.news/8172682">aftv.news/8172682</a>
+        <span class="dlalt"><span data-i="iAlt">Alternativer Code</span><strong>4200005</strong></span>
       </div>
       <ol class="dlsteps">
         <li><b data-i="i1t">Downloader installieren</b><span data-i="i1p">Suche im Amazon Appstore auf dem Fire TV nach „Downloader“ (von AFTVnews) und installiere die App.</span></li>
         <li><b data-i="i2t">Installation erlauben</b><span data-i="i2p">Einstellungen → Mein Fire TV → Entwickleroptionen → Apps unbekannter Herkunft installieren → Downloader einschalten.</span></li>
-        <li><b data-i="i3t">Code eingeben</b><span data-i="i3p">Downloader öffnen, 4200005 eingeben und „Go“ wählen. StreamLab wird sofort heruntergeladen.</span></li>
+        <li><b data-i="i3t">Code eingeben</b><span data-i="i3p">Downloader öffnen, 8172682 (oder 4200005) eingeben und „Go“ wählen. StreamLab wird sofort heruntergeladen.</span></li>
         <li><b data-i="i4t">Installieren und starten</b><span data-i="i4p">„Installieren“ wählen, dann „Öffnen“. Die heruntergeladene Datei kannst du danach in Downloader löschen.</span></li>
       </ol>
     </div>
@@ -369,7 +372,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <script>
 (function(){
 var T={
-en:{navInstall:"Install",iLabel:"Install",iH2:"On your Fire TV in one minute",iIntro:"StreamLab is installed with the free app “Downloader”. All you need is the remote.",iCodeLabel:"Downloader code",i1t:"Install Downloader",i1p:"On your Fire TV, search the Amazon Appstore for “Downloader” (by AFTVnews) and install it.",i2t:"Allow installing",i2p:"Settings → My Fire TV → Developer options → Install unknown apps → turn on Downloader.",i3t:"Enter the code",i3p:"Open Downloader, enter 4200005 and choose “Go”. StreamLab downloads right away.",i4t:"Install and start",i4p:"Choose “Install”, then “Open”. You can delete the downloaded file in Downloader afterwards.",navFeatures:"Features",navPrice:"Price",navLegal:"Legal & privacy",kicker:"For Fire TV and Android TV",h1:"Your IPTV.<br><em>Finally in order.</em>",
+en:{navInstall:"Install",iLabel:"Install",iH2:"On your Fire TV in one minute",iIntro:"StreamLab is installed with the free app “Downloader”. All you need is the remote.",iCodeLabel:"Downloader code",i1t:"Install Downloader",i1p:"On your Fire TV, search the Amazon Appstore for “Downloader” (by AFTVnews) and install it.",i2t:"Allow installing",i2p:"Settings → My Fire TV → Developer options → Install unknown apps → turn on Downloader.",i3t:"Enter the code",iAlt:"Alternative code",i3p:"Open Downloader, enter 8172682 (or 4200005) and choose “Go”. StreamLab downloads right away.",i4t:"Install and start",i4p:"Choose “Install”, then “Open”. You can delete the downloaded file in Downloader afterwards.",navFeatures:"Features",navPrice:"Price",navLegal:"Legal & privacy",kicker:"For Fire TV and Android TV",h1:"Your IPTV.<br><em>Finally in order.</em>",
 lead:"StreamLab is a player for your own IPTV access. Live TV, movies and series are sorted automatically by genre, language and country, plus radio, weather and a screensaver, all easy with the remote.",
 ctaTry:"Try free for 24 hours",ctaMore:"All features ↓",once:"one-time",noSub:"No subscription",noAds:"No ads, no tracking",langs14:"14 languages",
 capGenres:"Smart categories: movies sorted by genre automatically",capFilters:"Filter by language, country, year, rating, resolution, audio and subtitles",capLive:"Live TV with preview and programme guide",capRadio:"Internet radio that keeps playing on other screens",capWeather:"Weather for the next 24 hours and 7 days",capSaver:"Screensaver with clock, place, weather and radio (photo: Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons)",
@@ -388,7 +391,7 @@ g5t:"Parental PIN",g5p:"Titles above a chosen age rating need a PIN.",g6t:"Scree
 pLabel:"Price",pH2:"Pay once. Keep it forever.",p1b:"24 hours free",p1p:"Try every feature without signing up and without payment details.",
 p2p:"one-time incl. VAT, no subscription. Pay by QR code via Stripe and the TV unlocks in a few seconds. The licence is for one device.",
 noteText:"<b>Important: StreamLab is only a player.</b> StreamLab does not sell or arrange TV channels, movies, series or IPTV subscriptions. You use your own access from your IPTV provider and are responsible for having the right to use the content."},
-hr:{navInstall:"Instalacija",iLabel:"Instalacija",iH2:"Na Fire TV-u za jednu minutu",iIntro:"StreamLab se instalira besplatnom aplikacijom „Downloader“. Treba ti samo daljinski upravljač.",iCodeLabel:"Downloader kod",i1t:"Instaliraj Downloader",i1p:"Na Fire TV-u u Amazon Appstoreu potraži „Downloader“ (AFTVnews) i instaliraj ga.",i2t:"Dopusti instalaciju",i2p:"Postavke → Moj Fire TV → Opcije za razvojne programere → Instaliraj nepoznate aplikacije → uključi Downloader.",i3t:"Upiši kod",i3p:"Otvori Downloader, upiši 4200005 i odaberi „Go“. StreamLab se odmah preuzima.",i4t:"Instaliraj i pokreni",i4p:"Odaberi „Instaliraj“, zatim „Otvori“. Preuzetu datoteku poslije možeš obrisati u Downloaderu.",navFeatures:"Funkcije",navPrice:"Cijena",navLegal:"Impressum i privatnost",kicker:"Za Fire TV i Android TV",h1:"Tvoj IPTV.<br><em>Napokon složen.</em>",
+hr:{navInstall:"Instalacija",iLabel:"Instalacija",iH2:"Na Fire TV-u za jednu minutu",iIntro:"StreamLab se instalira besplatnom aplikacijom „Downloader“. Treba ti samo daljinski upravljač.",iCodeLabel:"Downloader kod",i1t:"Instaliraj Downloader",i1p:"Na Fire TV-u u Amazon Appstoreu potraži „Downloader“ (AFTVnews) i instaliraj ga.",i2t:"Dopusti instalaciju",i2p:"Postavke → Moj Fire TV → Opcije za razvojne programere → Instaliraj nepoznate aplikacije → uključi Downloader.",i3t:"Upiši kod",iAlt:"Rezervni kod",i3p:"Otvori Downloader, upiši 8172682 (ili 4200005) i odaberi „Go“. StreamLab se odmah preuzima.",i4t:"Instaliraj i pokreni",i4p:"Odaberi „Instaliraj“, zatim „Otvori“. Preuzetu datoteku poslije možeš obrisati u Downloaderu.",navFeatures:"Funkcije",navPrice:"Cijena",navLegal:"Impressum i privatnost",kicker:"Za Fire TV i Android TV",h1:"Tvoj IPTV.<br><em>Napokon složen.</em>",
 lead:"StreamLab je player za tvoj vlastiti IPTV pristup. TV uživo, filmovi i serije sami se razvrstavaju po žanru, jeziku i zemlji, a tu su i radio, vremenska prognoza i čuvar zaslona, sve lako daljinskim upravljačem.",
 ctaTry:"Isprobaj 24 sata besplatno",ctaMore:"Sve funkcije ↓",once:"jednokratno",noSub:"Bez pretplate",noAds:"Bez reklama i praćenja",langs14:"14 jezika",
 capGenres:"Pametne kategorije: filmovi sami razvrstani po žanru",capFilters:"Filtri po jeziku, zemlji, godini, ocjeni, rezoluciji, zvuku i titlovima",capLive:"TV uživo s pregledom i TV vodičem",capRadio:"Internetski radio koji svira i na drugim ekranima",capWeather:"Prognoza za sljedeća 24 sata i 7 dana",capSaver:"Čuvar zaslona sa satom, mjestom, prognozom i radijem (foto: Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons)",
