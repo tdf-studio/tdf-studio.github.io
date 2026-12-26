@@ -134,6 +134,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 .dlsteps b{display:block;font-size:.95rem;margin-bottom:2px}
 .dlsteps span{display:block;color:var(--mut);font-size:.88rem}
 @media(max-width:820px){.dl{grid-template-columns:minmax(0,1fr)}}
+
+.updlog{max-height:560px;overflow-y:auto;margin-top:22px;padding:6px 18px 6px 6px;border-radius:18px;scrollbar-width:thin;scrollbar-color:#3b3f6a transparent}
+.updlog:focus{outline:none}
+.upd{position:relative;margin:0 0 14px 22px;padding:18px 22px;border-radius:16px;border:1px solid transparent;background:var(--metal) padding-box,linear-gradient(90deg,#2e46ff55,#2b2d44 42%,#2b2d44 58%,#e03cff55) border-box}
+.upd:before{content:"";position:absolute;left:-22px;top:0;bottom:-14px;width:2px;background:linear-gradient(#5b6cff,#e03cff55)}
+.upd:after{content:"";position:absolute;left:-28px;top:24px;width:14px;height:14px;border-radius:50%;background:#0b0c16;border:3px solid #8a5cff;box-shadow:0 0 10px #8a5cff99}
+.upd:last-child:before{bottom:50%}
+.upd.hit{box-shadow:0 0 0 2px #8a5cff,0 0 24px #8a5cff66}
+.upd header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:8px}
+.upd .ver{font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:99px;background:linear-gradient(90deg,#2e46ff,#8240ff 55%,#e03cff);color:#fff;letter-spacing:.04em}
+.upd .when{color:var(--mut);font-size:.82rem}
+.upd h3{margin:0;font-size:1.05rem;width:100%}
+.upd ul{margin:6px 0 0;padding-left:20px;color:#cfd5f0}
+.upd li{margin:4px 0;line-height:1.5}
+.upd .src{display:inline-block;margin-top:8px;font-size:.78rem;color:#9fb0ff}
 </style>
 </head>
 <body>
@@ -144,6 +159,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <a href="#features" data-i="navFeatures">Funktionen</a>
       <a href="#price" data-i="navPrice">Preis</a>
       <a href="#install" data-i="navInstall">Installieren</a>
+      <a href="#updates" data-i="navUpdates">Updates</a>
       <a href="#legal" data-i="navLegal">Impressum &amp; Datenschutz</a>
     </nav>
     <select class="langsel" aria-label="Language"><option value="de">Deutsch</option><option value="en">English</option><option value="hr">Hrvatski</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pl">Polski</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option><option value="sr">Srpski</option><option value="bs">Bosanski</option><option value="sl">Slovenščina</option><option value="ru">Русский</option></select>
@@ -284,6 +300,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
 </section>
 
+<section class="block" id="updates" style="padding-top:0">
+  <div class="wrap">
+    <p class="label" data-i="uLabel">Updates</p>
+    <h2 data-i="uH2">Was ist neu</h2>
+    <p class="intro" data-i="uIntro">Alle StreamLab-Updates, das neueste zuerst. Neue Updates kündigen wir auf unserem Discord an.</p>
+    <div class="updlog" id="updlog" tabindex="0" aria-label="StreamLab updates">
+<article class="upd" id="v0.2.9"><header><span class="ver">v0.2.9</span><span class="when">December 26, 2026</span><h3>New settings screen and 11 themes</h3></header><ul><li>Settings are now one screen of large tiles with icons, showing the current value of each setting.</li><li>11 themes for the whole app: Original, Aurora, Black Gold, Crimson, Forest, Solar, Ocean, Snow (light), Cyber, Galaxy and Crystal, with a preview.</li><li>Actor cards with photos and names; tap a card for the actor&#x27;s details and films.</li><li>Free internet speed test in Settings (ping, download, upload).</li><li>Clear loading messages: StreamLab tells you whether a delay comes from your internet, the provider or the stream.</li><li>Trailers close instantly on Back, and a crash when leaving a title during a trailer is fixed.</li></ul></article>
+<article class="upd" id="v0.2.8"><header><span class="ver">v0.2.8</span><span class="when">December 26, 2026</span><h3>Multiple IPTV lists, °F and mph</h3></header><ul><li>Add 2 or more IPTV lists and switch between them in Settings → IPTV lists; each list keeps its own channels, guide and favorites.</li><li>Units: °C and km/h or °F and mph for the weather.</li><li>Providers that redirect streams (https to http) now play.</li><li>When a provider sends no expiry date, StreamLab says so instead of showing nothing.</li></ul></article>
+<article class="upd" id="v0.2.7"><header><span class="ver">v0.2.7</span><span class="when">December 25, 2026</span><h3>Trailers, “New” and much faster lists</h3></header><ul><li>Trailers in the movie and series details, shown in the cover window.</li><li>New category “New” with this year&#x27;s titles, newest first.</li><li>Much faster lists: a large movie list opens in under 2 seconds instead of 18.</li><li>A short device ID in Settings for quick support.</li><li>Starting StreamLab again while it is running no longer causes a crash.</li></ul></article>
+<article class="upd" id="v0.2.6"><header><span class="ver">v0.2.6</span><span class="when">December 24, 2026</span><h3>“Recent” on the home screen</h3></header><ul><li>The home screen shows your last channel, movie and series: one click to continue.</li><li>Choose the card size for movies and series: smaller, medium or larger.</li><li>Refreshed icons and logo.</li></ul></article>
+<article class="upd" id="v0.2.5"><header><span class="ver">v0.2.5</span><span class="when">December 24, 2026</span><h3>Screensaver with many more photos</h3></header><ul><li>Up to 200 photos on the device, changing more often, and new ones before repeats.</li><li>Photos are stored smaller, so they load faster and take less space.</li></ul></article>
+<article class="upd"><header><span class="when">December 22, 2026</span><h3>Screensaver with TDF Studio photos</h3></header><ul><li>The screensaver shows hand-picked photos from TDF Studio&#x27;s own collection, each with author, licence and place.</li><li>One simple setting: start the screensaver after a chosen time (5 minutes by default).</li><li>Full photo credits on our website.</li></ul></article>
+<article class="upd" id="v0.2.2"><header><span class="ver">v0.2.2</span><span class="when">December 22, 2026</span><h3>More variety in the screensaver</h3></header><ul><li>More motifs and more photos, each shown once per round.</li><li>Photos from different authors and places follow each other.</li></ul></article>
+<article class="upd"><header><span class="when">December 2026</span><h3>First version</h3></header><ul><li>Live TV with channel preview, programme guide (EPG) and channel switching.</li><li>Movies and series with covers, details, seasons and episodes, “Continue watching” and watched marks.</li><li>Smart categories, filters, favorites, duplicates shown once in the best quality, hide and rename categories.</li><li>Player with subtitles, audio language and quality, seeking and the next episode.</li><li>Quick Connect: send your login from your phone by scanning a QR code; stored encrypted on the device.</li><li>Parental controls, internet radio, weather and a screensaver.</li><li>14 languages. 24-hour free trial, then a one-time purchase.</li></ul></article>
+</div>
+  </div>
+</section>
+
+
 </main>
 
 <div class="legal" id="legal">
@@ -372,7 +407,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <script>
 (function(){
 var T={
-en:{navInstall:"Install",iLabel:"Install",iH2:"On your Fire TV in one minute",iIntro:"StreamLab is installed with the free app “Downloader”. All you need is the remote.",iCodeLabel:"Downloader code",i1t:"Install Downloader",i1p:"On your Fire TV, search the Amazon Appstore for “Downloader” (by AFTVnews) and install it.",i2t:"Allow installing",i2p:"Settings → My Fire TV → Developer options → Install unknown apps → turn on Downloader.",i3t:"Enter the code",iAlt:"Alternative code",i3p:"Open Downloader, enter 8172682 (or 4200005) and choose “Go”. StreamLab downloads right away.",i4t:"Install and start",i4p:"Choose “Install”, then “Open”. You can delete the downloaded file in Downloader afterwards.",navFeatures:"Features",navPrice:"Price",navLegal:"Legal & privacy",kicker:"For Fire TV and Android TV",h1:"Your IPTV.<br><em>Finally in order.</em>",
+en:{navUpdates:"Updates",uLabel:"Updates",uH2:"What’s new",uIntro:"Every StreamLab update, newest first. New updates are announced on our Discord.",navInstall:"Install",iLabel:"Install",iH2:"On your Fire TV in one minute",iIntro:"StreamLab is installed with the free app “Downloader”. All you need is the remote.",iCodeLabel:"Downloader code",i1t:"Install Downloader",i1p:"On your Fire TV, search the Amazon Appstore for “Downloader” (by AFTVnews) and install it.",i2t:"Allow installing",i2p:"Settings → My Fire TV → Developer options → Install unknown apps → turn on Downloader.",i3t:"Enter the code",iAlt:"Alternative code",i3p:"Open Downloader, enter 8172682 (or 4200005) and choose “Go”. StreamLab downloads right away.",i4t:"Install and start",i4p:"Choose “Install”, then “Open”. You can delete the downloaded file in Downloader afterwards.",navFeatures:"Features",navPrice:"Price",navLegal:"Legal & privacy",kicker:"For Fire TV and Android TV",h1:"Your IPTV.<br><em>Finally in order.</em>",
 lead:"StreamLab is a player for your own IPTV access. Live TV, movies and series are sorted automatically by genre, language and country, plus radio, weather and a screensaver, all easy with the remote.",
 ctaTry:"Try free for 24 hours",ctaMore:"All features ↓",once:"one-time",noSub:"No subscription",noAds:"No ads, no tracking",langs14:"14 languages",
 capGenres:"Smart categories: movies sorted by genre automatically",capFilters:"Filter by language, country, year, rating, resolution, audio and subtitles",capLive:"Live TV with preview and programme guide",capRadio:"Internet radio that keeps playing on other screens",capWeather:"Weather for the next 24 hours and 7 days",capSaver:"Screensaver with clock, place, weather and radio (photo: Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons)",
@@ -391,7 +426,7 @@ g5t:"Parental PIN",g5p:"Titles above a chosen age rating need a PIN.",g6t:"Scree
 pLabel:"Price",pH2:"Pay once. Keep it forever.",p1b:"24 hours free",p1p:"Try every feature without signing up and without payment details.",
 p2p:"one-time incl. VAT, no subscription. Pay by QR code via Stripe and the TV unlocks in a few seconds. The licence is for one device.",
 noteText:"<b>Important: StreamLab is only a player.</b> StreamLab does not sell or arrange TV channels, movies, series or IPTV subscriptions. You use your own access from your IPTV provider and are responsible for having the right to use the content."},
-hr:{navInstall:"Instalacija",iLabel:"Instalacija",iH2:"Na Fire TV-u za jednu minutu",iIntro:"StreamLab se instalira besplatnom aplikacijom „Downloader“. Treba ti samo daljinski upravljač.",iCodeLabel:"Downloader kod",i1t:"Instaliraj Downloader",i1p:"Na Fire TV-u u Amazon Appstoreu potraži „Downloader“ (AFTVnews) i instaliraj ga.",i2t:"Dopusti instalaciju",i2p:"Postavke → Moj Fire TV → Opcije za razvojne programere → Instaliraj nepoznate aplikacije → uključi Downloader.",i3t:"Upiši kod",iAlt:"Rezervni kod",i3p:"Otvori Downloader, upiši 8172682 (ili 4200005) i odaberi „Go“. StreamLab se odmah preuzima.",i4t:"Instaliraj i pokreni",i4p:"Odaberi „Instaliraj“, zatim „Otvori“. Preuzetu datoteku poslije možeš obrisati u Downloaderu.",navFeatures:"Funkcije",navPrice:"Cijena",navLegal:"Impressum i privatnost",kicker:"Za Fire TV i Android TV",h1:"Tvoj IPTV.<br><em>Napokon složen.</em>",
+hr:{navUpdates:"Novosti",uLabel:"Ažuriranja",uH2:"Što je novo",uIntro:"Sva ažuriranja StreamLaba, najnovija prva. Nova ažuriranja objavljujemo na našem Discordu.",navInstall:"Instalacija",iLabel:"Instalacija",iH2:"Na Fire TV-u za jednu minutu",iIntro:"StreamLab se instalira besplatnom aplikacijom „Downloader“. Treba ti samo daljinski upravljač.",iCodeLabel:"Downloader kod",i1t:"Instaliraj Downloader",i1p:"Na Fire TV-u u Amazon Appstoreu potraži „Downloader“ (AFTVnews) i instaliraj ga.",i2t:"Dopusti instalaciju",i2p:"Postavke → Moj Fire TV → Opcije za razvojne programere → Instaliraj nepoznate aplikacije → uključi Downloader.",i3t:"Upiši kod",iAlt:"Rezervni kod",i3p:"Otvori Downloader, upiši 8172682 (ili 4200005) i odaberi „Go“. StreamLab se odmah preuzima.",i4t:"Instaliraj i pokreni",i4p:"Odaberi „Instaliraj“, zatim „Otvori“. Preuzetu datoteku poslije možeš obrisati u Downloaderu.",navFeatures:"Funkcije",navPrice:"Cijena",navLegal:"Impressum i privatnost",kicker:"Za Fire TV i Android TV",h1:"Tvoj IPTV.<br><em>Napokon složen.</em>",
 lead:"StreamLab je player za tvoj vlastiti IPTV pristup. TV uživo, filmovi i serije sami se razvrstavaju po žanru, jeziku i zemlji, a tu su i radio, vremenska prognoza i čuvar zaslona, sve lako daljinskim upravljačem.",
 ctaTry:"Isprobaj 24 sata besplatno",ctaMore:"Sve funkcije ↓",once:"jednokratno",noSub:"Bez pretplate",noAds:"Bez reklama i praćenja",langs14:"14 jezika",
 capGenres:"Pametne kategorije: filmovi sami razvrstani po žanru",capFilters:"Filtri po jeziku, zemlji, godini, ocjeni, rezoluciji, zvuku i titlovima",capLive:"TV uživo s pregledom i TV vodičem",capRadio:"Internetski radio koji svira i na drugim ekranima",capWeather:"Prognoza za sljedeća 24 sata i 7 dana",capSaver:"Čuvar zaslona sa satom, mjestom, prognozom i radijem (foto: Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons)",
@@ -447,6 +482,54 @@ var figs=document.querySelectorAll("#stage figure"),btns=document.querySelectorA
 function pick(k){figs.forEach(function(f){f.classList.toggle("on",f.dataset.k===k)});btns.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});}
 btns.forEach(function(b,ix){b.addEventListener("click",function(){clearInterval(timer);i=ix;pick(b.dataset.k)})});
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(function(){i=(i+1)%btns.length;pick(btns[i].dataset.k)},5000);
+})();
+</script>
+<script src="updates.js"></script>
+<script>
+// Update log: the entries of updates.js, plus (once connected) the newest ones from TDF Studio's Discord.
+(function(){
+  var box=document.getElementById("updlog");if(!box)return;
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function when(d){var l=document.documentElement.lang||"en";
+    try{var p=d.split("-");return p.length===3?new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(l,{day:"numeric",month:"long",year:"numeric"})
+      :new Date(+p[0],+p[1]-1,1).toLocaleDateString(l,{month:"long",year:"numeric"})}catch(e){return d}}
+  function draw(list){
+    box.innerHTML=list.map(function(u){
+      return '<article class="upd"'+(u.v?' id="v'+esc(u.v)+'"':'')+'><header>'+(u.v?'<span class="ver">v'+esc(u.v)+'</span>':'')+'<span class="when">'+esc(when(u.date))+'</span><h3>'+esc(u.title)+'</h3></header>'
+        +'<ul>'+(u.items||[]).map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>'
+        +(u.link?'<a class="src" href="'+esc(u.link)+'" rel="noopener">OpenLab ↗</a>':'')+'</article>';
+    }).join("");
+  }
+  var base=(window.STREAMLAB_UPDATES||[]).slice(),shown=base;
+  // direct links: #updates (whole log) or #v0.3.0 (one update)
+  function jump(){var h=decodeURIComponent(location.hash.slice(1));if(h!=="updates"&&!/^v\d/.test(h))return;
+    var el=document.getElementById(h);if(!el)return;
+    if(h!=="updates"){document.getElementById("updates").scrollIntoView();box.scrollTop=el.offsetTop-box.offsetTop-6;el.classList.add("hit");}
+    else el.scrollIntoView();}
+  draw(shown);setTimeout(jump,50);
+  var feed=window.STREAMLAB_UPDATES_FEED;
+  // TDF OpenLab posts released for StreamLab (from Discord) -> {v, date, title, items}
+  function fromOpenLab(p){
+    if(!p||p.status!=="Released")return null;
+    var text=[p.title,p.version,p.body].join(" ");
+    if(p.product!=="streamlab"&&!/\/streamlab\b/i.test(p.evidence||"")&&!/streamlab/i.test(text))return null;
+    var m=String(p.version||"").match(/\d+\.\d+(?:\.\d+)?/)||String(p.title||"").match(/\d+\.\d+(?:\.\d+)?/)||String(p.body||"").match(/\d+\.\d+(?:\.\d+)?/);
+    var lines=String(p.body||"").split(/\n+/).map(function(x){return x.trim()}).filter(Boolean),items=[],intro=[];
+    lines.forEach(function(x){if(/^[•\-*–]\s*/.test(x))items.push(x.replace(/^[•\-*–]\s*/,""));else if(!/^streamlab\s+v?\d/i.test(x))intro.push(x)});
+    if(!items.length)items=intro,intro=[];
+    var title=String(p.title||"").replace(/^(streamlab\s*)?(update\s*)?v?\d+\.\d+(\.\d+)?\s*[–—:\-]?\s*/i,"")||intro.shift()||"StreamLab update";
+    title=title.charAt(0).toUpperCase()+title.slice(1);
+    return {v:m?m[0]:"",date:String(p.created_at||"").slice(0,10),title:title,items:intro.concat(items),link:"https://tdf-studio.github.io/openlab.html?id="+encodeURIComponent(p.id)};
+  }
+  if(feed)fetch(feed).then(function(r){return r.ok?r.json():[]}).then(function(list){
+    if(!Array.isArray(list))return;
+    var known={};base.forEach(function(u){if(u.v)known[u.v]=1});
+    var extra=list.map(fromOpenLab).filter(function(u){if(!u||(u.v&&known[u.v]))return false;if(u.v)known[u.v]=1;return true});
+    extra.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+    if(extra.length){shown=extra.concat(base);draw(shown);jump();}
+  }).catch(function(){});
+  window.addEventListener("hashchange",function(){draw(shown);jump()});
+  document.querySelectorAll(".langsel").forEach(function(x){x.addEventListener("change",function(){setTimeout(function(){draw(shown)},0)})});
 })();
 </script>
 </body>
