@@ -96,8 +96,17 @@
   // Home network: http://<TV>/q/<session>/#k=<key>. Internet: https://tdf-studio.github.io/streamlab/connect/#s=<session>&k=<key>
   // (the TV fetches the encrypted message from TDF Studio's relay). The fragment never leaves the phone.
   const RELAY = "https://ebknefmiavymroqfjcnj.supabase.co/functions/v1/streamlab-qc";
-  const lanMatch = /^#k=([A-Za-z0-9_-]{43})$/.exec(location.hash);
-  const relayMatch = /^#s=([A-Za-z0-9_-]{22})&k=([A-Za-z0-9_-]{43})$/.exec(location.hash);
+  // Android often reloads the tab when the user switches apps to copy the password. The key is removed from
+  // the address bar below, so it is kept for this tab only (sessionStorage: never sent, gone when the tab closes).
+  const SLOT = "tdf-qc-" + location.pathname;
+  let fragment = location.hash;
+  try {
+    if (fragment) sessionStorage.setItem(SLOT, fragment);
+    else fragment = sessionStorage.getItem(SLOT) || "";
+  } catch (error) { /* private mode: only the address bar */ }
+  const forget = () => { try { sessionStorage.removeItem(SLOT); } catch (error) { /* ignore */ } };
+  const lanMatch = /^#k=([A-Za-z0-9_-]{43})$/.exec(fragment);
+  const relayMatch = /^#s=([A-Za-z0-9_-]{22})&k=([A-Za-z0-9_-]{43})$/.exec(fragment);
   // Remove the key from the address bar and history right away.
   history.replaceState(null, "", location.pathname);
   const relay = Boolean(relayMatch);
@@ -151,7 +160,7 @@
         status(t.sending);
         const state = await verdict();
         if (state === "incomplete") { status(t.issues); $("send").disabled = false; return; }
-        if (state === "closed" || state === "expired") throw new Error(state);
+        if (state === "closed" || state === "expired") { forget(); throw new Error(state); }
       }
       const marker = encoder.encode("TDF-QC1-CODE|");
       const input = new Uint8Array(marker.length + key.length + sealed.length);
@@ -163,6 +172,7 @@
       $("form").hidden = true;
       status("");
       key = null;
+      forget();
       $("email").value = ""; $("pass").value = "";
     } catch (error) {
       status(t.failed);
