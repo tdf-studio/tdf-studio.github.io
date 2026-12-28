@@ -379,3 +379,15 @@ svg .note.done { opacity: .75; }
   .slides img:first-child { opacity: 1 !important; }
   .worlds .row { overflow-x: auto; width: 100%; }
 }
+
+/* StreamLab platforms */
+.plats { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 14px; }
+.plat { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 7px; border: 1px solid #303541; background: #171a22; color: #c9cfdb; font-size: .72rem; font-weight: 600; line-height: 1; }
+.plat svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; color: color-mix(in srgb,var(--accent) 80%,#fff); }
+.plat[data-href] { cursor: pointer; border-color: color-mix(in srgb,var(--accent) 40%,transparent); }
+.plat[data-href]:hover { background: color-mix(in srgb,var(--accent) 14%,#171a22); }
+.plat[hidden] { display: none; }
+.plat img { width: auto; height: 16px; display: block; }
+.plat.badge { padding: 0; border: 0; background: none; }
+.plat.badge img { height: 32px; }
+.foot-credit { display: block; font-size: .62rem; color: var(--mut); opacity: .75; margin-top: 2px; }
