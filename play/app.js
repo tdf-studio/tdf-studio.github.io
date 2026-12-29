@@ -24,6 +24,9 @@
   let form = { nick: get("pl_nick"), avatar: parseInt(get("pl_avatar") || "-1", 10), locale: "" };
 
   const T = (k, v) => t(lang, k, v);
+  // Interface language: the chosen question language when the phone page speaks it, otherwise the phone's own language.
+  const NAV = (navigator.language || "en").split("-")[0];
+  function uiFor(l) { return (PL_T[l] && l !== "en") ? l : (PL_T[NAV] ? NAV : l); }
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const MARKS = [{ l: "A", i: "▲", c: "m0" }, { l: "B", i: "◆", c: "m1" }, { l: "C", i: "●", c: "m2" }, { l: "D", i: "■", c: "m3" }, { l: "E", i: "★", c: "m4" }];
 
@@ -109,7 +112,7 @@
   function renderJoin() {
     const locs = (welcome && welcome.locales) || ["en"];
     if (!form.locale) form.locale = locs.includes(get("pl_locale")) ? get("pl_locale") : (locs.includes(lang) ? lang : locs[0]);
-    lang = form.locale; setDir(lang);
+    lang = uiFor(form.locale); setDir(lang);
     let av = "";
     for (let i = 0; i < 12; i++) av += `<button class="av ${form.avatar === i ? "sel" : ""}" data-av="${i}" aria-pressed="${form.avatar === i}" aria-label="Avatar ${i + 1}">${plAvatarSVG(i, 52)}</button>`;
     let lo = locs.map((l) => `<option value="${esc(l)}" ${l === form.locale ? "selected" : ""}>${esc(PL_LANG_NAMES[l] || l)}</option>`).join("");
@@ -141,7 +144,7 @@
   }
   function render() {
     if (!snap) return;
-    if (snap.me) { lang = snap.me.locale; setDir(lang); }
+    if (snap.me) { lang = uiFor(snap.me.locale); setDir(lang); }
     meBar();
     const st = snap.state === "PAUSED" ? snap.paused_from : snap.state;
     banner(snap.state === "PAUSED" ? T("paused") : "");
