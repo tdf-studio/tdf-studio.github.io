@@ -185,6 +185,14 @@ export const catalog = {
     "StreamLab entdecken",
     "Istraži StreamLab"
   ],
+  "scDesc": [
+    "Der Player mit der neuen Kino-Oberfläche: IPTV, M3U, Stalker, Jellyfin, Emby und Netzwerkordner in einer App, dazu alternative Server, Radio und Wetter. 14 Sprachen.",
+    "Player s novim kino-sučeljem: IPTV, M3U, Stalker, Jellyfin, Emby i mrežne mape u jednoj aplikaciji, uz alternativne servere, radio i prognozu. 14 jezika."
+  ],
+  "scDiscover": [
+    "StreamLab Continuum entdecken",
+    "Istraži StreamLab Continuum"
+  ],
   "gameNote": [
     "Alle Spiele werden aktiv entwickelt. Rechne mit Vorabfunktionen, gelegentlichen Fehlern und vielen Updates. Dein Feedback hilft uns dabei.",
     "Sve igre su u aktivnom razvoju. Očekuj značajke ranog pristupa, povremene greške i česta ažuriranja. Tvoje povratne informacije pomažu nam da ih poboljšamo."
