@@ -19,23 +19,27 @@
   if (!/^[0-9a-f]{32}$/.test(device)) { device = rnd(16); set("pl_device", device); }
 
   let ws = null, retry = 0, dead = false, welcome = null, snap = null, pid = "";
-  let lang = get("pl_lang") || (navigator.language || "en").split("-")[0];
-  let selected = [], pendingCid = "", lastQid = "", endAt = 0, durMs = 0, rafOn = false, lastScreen = "";
-  let form = { nick: get("pl_nick"), avatar: parseInt(get("pl_avatar") || "-1", 10), locale: "" };
+  // The interface speaks the chosen language; at the first visit that is the phone's own, otherwise English.
+  const uiLang = (l) => { l = (l || "").toLowerCase().split("-")[0]; if (l === "no") l = "nb"; if (["bs", "sr", "sh"].includes(l)) l = "hr"; return PL_T[l] ? l : ""; };
+  let lang = uiLang(get("pl_lang")) || uiLang(navigator.language) || "en";
+  let selected = [], pendingCid = "", lastQid = "", endAt = 0, cdTimer = 0, lastScreen = "", lastHtml = "";
+  let form = { nick: get("pl_nick"), avatar: parseInt(get("pl_avatar") || "-1", 10) };
 
   const T = (k, v) => t(lang, k, v);
-  // Interface language: the chosen question language when the phone page speaks it, otherwise the phone's own language.
-  const NAV = (navigator.language || "en").split("-")[0];
-  function uiFor(l) { return (PL_T[l] && l !== "en") ? l : (PL_T[NAV] ? NAV : l); }
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const MARKS = [{ l: "A", i: "▲", c: "m0" }, { l: "B", i: "◆", c: "m1" }, { l: "C", i: "●", c: "m2" }, { l: "D", i: "■", c: "m3" }, { l: "E", i: "★", c: "m4" }];
+  const avatar = (i, cls) => `<i class="avatar a${((i % 12) + 12) % 12} ${cls || ""}"></i>`;
+  const svg = (box, body, cls) => `<svg class="${cls || "ico"}" viewBox="${box}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  const ICON = {
+    check: svg("0 0 24 24", '<path d="M5 12.5l4.6 4.6L19 7.5"/>'),
+    cross: svg("0 0 24 24", '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'),
+    pause: svg("0 0 24 24", '<path d="M8.5 7v10M15.5 7v10"/>'),
+    crown: svg("0 0 24 24", '<path fill="currentColor" stroke-width="1.5" d="M3.5 18L2.5 7.5l5.2 4L12 5l4.3 6.5 5.2-4L20.5 18z"/>'),
+    warn: svg("0 0 100 90", '<path stroke-width="7" d="M50 8L93 82H7z"/><path stroke-width="9" d="M50 34v22"/><path stroke-width="11" d="M50 69v.1"/>', "sign"),
+    alarm: svg("0 0 140 110", '<g stroke-width="7"><circle cx="70" cy="60" r="36"/><path d="M70 40v21h14M44 25a14 14 0 0 1 19-10M96 25a14 14 0 0 0-19-10"/></g><path stroke-width="5" d="M22 60H8M27 41l-12-7M27 79l-12 7M118 60h14M113 41l12-7M113 79l12 7"/>', "sign wide"),
+  };
+  const SPINNER = svg("0 0 100 100", Array.from({ length: 12 }, (_, i) => `<path class="s${i}" transform="rotate(${i * 30} 50 50)" d="M50 10v14"/>`).join(""), "spin");
 
-  function setDir(locale) {
-    const base = (locale || "en").split("-")[0];
-    document.documentElement.lang = locale || "en";
-    document.documentElement.dir = PL_RTL.includes(base) ? "rtl" : "ltr";
-  }
-  function banner(text) { if (!text) { $banner.classList.add("hidden"); return; } $banner.textContent = text; $banner.classList.remove("hidden"); }
+  function banner(text, icon) { $banner.classList.toggle("hidden", !text); if (text) $banner.innerHTML = (icon || "") + `<span>${esc(text)}</span>`; }
   function send(obj) { if (ws && ws.readyState === 1) { ws.send(JSON.stringify(obj)); return true; } return false; }
 
   // ------------------------------------------------------------ connection
@@ -92,64 +96,80 @@
   }
 
   // ------------------------------------------------------------ screens
-  function view(html, name) { if (lastScreen !== name || name === "dyn") $app.innerHTML = html; lastScreen = name; }
+  // Draws a screen. The same screen is touched only when something in it changed; only a new screen moves in.
+  function view(html, name) {
+    const fresh = lastScreen !== name;
+    if (!fresh && html === lastHtml) return false;
+    $app.innerHTML = html;
+    if (fresh) { $app.classList.remove("enter"); void $app.offsetWidth; $app.classList.add("enter"); document.body.dataset.screen = name.split("-")[0]; window.scrollTo(0, 0); }
+    lastScreen = name; lastHtml = html;
+    return true;
+  }
+  const kicker = () => `<p class="kicker">${esc(T("q_of", { n: snap.index + 1, m: snap.total }))}</p>`;
+  const standing = (row) => esc(T("your_rank", { r: row.rank || "–" })) + " · " + esc(T("score", { s: (snap.me || row).score || 0 }));
   function toast(key) {
     const el = document.createElement("div"); el.className = "toast"; el.textContent = T(key) === key ? T("e_generic") : T(key);
     document.body.appendChild(el); setTimeout(() => el.remove(), 3200);
   }
   function fatal(key, canRetry) {
-    lastScreen = "";
-    view(`<section class="card center"><div class="big-ico">!</div><p class="msg">${esc(T(key))}</p>` +
-      (canRetry ? `<button class="btn" id="again">${esc(T("retry"))}</button>` : "") + `</section>`, "fatal");
-    const a = document.getElementById("again"); if (a) a.onclick = () => { dead = false; lastScreen = ""; if (ws) ws.close(); else connect(); };
+    $me.innerHTML = ""; banner("");
+    view(`<section class="middle">${ICON.warn}<h1>${esc(T(key))}</h1>` + (canRetry ? `<button class="btn" id="again">${esc(T("retry"))}</button>` : "") + `</section>`, "fatal");
+    const a = document.getElementById("again");
+    if (a) a.onclick = () => { dead = false; renderConnecting(); if (ws) ws.close(); else connect(); };
   }
+  function renderConnecting() { view(`<section class="middle">${SPINNER}<h1>${esc(T("connecting"))}</h1></section>`, "connecting"); }
   function renderCode() {
-    view(`<section class="card"><h1>${esc(T("join_title"))}</h1><label class="lbl" for="code">Code</label>
-      <input id="code" class="inp code" maxlength="6" autocomplete="off" autocapitalize="characters" inputmode="text" placeholder="ABCD">
+    view(`<section class="middle"><h1 class="huge">${esc(T("join_title"))}</h1><label class="lbl" for="code">${esc(T("room"))}</label>
+      <input id="code" class="inp code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD">
       <button class="btn" id="go">${esc(T("join"))}</button></section>`, "code");
-    document.getElementById("go").onclick = () => { const v = document.getElementById("code").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); if (v.length >= 4) { room = v; history.replaceState(null, "", "?r=" + v); connect(); } };
+    const go = () => { const v = document.getElementById("code").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); if (v.length >= 4) { room = v; history.replaceState(null, "", "?r=" + v); renderConnecting(); connect(); } };
+    document.getElementById("go").onclick = go;
+    document.getElementById("code").onkeydown = (e) => { if (e.key === "Enter") go(); };
   }
+  // The questions exist in fewer languages than the interface: everybody else reads them in English.
+  function questionLang() { const l = (welcome && welcome.locales) || ["en"]; return l.includes(lang) ? lang : l.includes("en") ? "en" : l[0]; }
   function renderJoin() {
-    const locs = (welcome && welcome.locales) || ["en"];
-    if (!form.locale) form.locale = locs.includes(get("pl_locale")) ? get("pl_locale") : (locs.includes(lang) ? lang : locs[0]);
-    lang = uiFor(form.locale); setDir(lang);
-    let av = "";
-    for (let i = 0; i < 12; i++) av += `<button class="av ${form.avatar === i ? "sel" : ""}" data-av="${i}" aria-pressed="${form.avatar === i}" aria-label="Avatar ${i + 1}">${plAvatarSVG(i, 52)}</button>`;
-    let lo = locs.map((l) => `<option value="${esc(l)}" ${l === form.locale ? "selected" : ""}>${esc(PL_LANG_NAMES[l] || l)}</option>`).join("");
-    lastScreen = "";
-    view(`<section class="card"><h1>${esc(T("join_title"))}</h1>
+    document.documentElement.lang = lang;
+    const grid = Array.from({ length: 12 }, (_, i) => `<button class="av ${form.avatar === i ? "sel" : ""}" data-av="${i}" aria-pressed="${form.avatar === i}" aria-label="Avatar ${i + 1}">${avatar(i)}</button>`).join("");
+    const names = Object.keys(PL_LANG_NAMES).map((l) => `<option value="${l}" ${l === lang ? "selected" : ""}>${esc(PL_LANG_NAMES[l])}</option>`).join("");
+    view(`<section class="join"><h1>${esc(T("join_title"))}</h1>
       <label class="lbl" for="nick">${esc(T("nick"))}</label>
       <input id="nick" class="inp" maxlength="${(welcome && welcome.nick_max) || 20}" autocomplete="nickname" value="${esc(form.nick)}">
-      <div class="lbl">${esc(T("avatar"))}</div><div class="avgrid">${av}</div>
-      <label class="lbl" for="loc">${esc(T("language"))}</label><select id="loc" class="inp">${lo}</select>
+      <div class="lbl">${esc(T("avatar"))}</div><div class="avgrid">${grid}</div>
+      <label class="lbl" for="loc">${esc(T("language"))}</label><select id="loc" class="inp">${names}</select>
+      ${questionLang() !== lang ? `<p class="hint">${esc(T("q_english"))}</p>` : ""}
       <button class="btn" id="joinbtn">${esc(T("join"))}</button></section>`, "join");
     $app.querySelectorAll(".av").forEach((b) => b.onclick = () => { form.avatar = +b.dataset.av; $app.querySelectorAll(".av").forEach((x) => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); });
     document.getElementById("nick").oninput = (e) => form.nick = e.target.value;
-    document.getElementById("loc").onchange = (e) => { form.locale = e.target.value; renderJoin(); };
+    document.getElementById("loc").onchange = (e) => { lang = e.target.value; set("pl_lang", lang); renderJoin(); };
     document.getElementById("joinbtn").onclick = () => {
       const nick = form.nick.trim();
       if (!nick) { toast("e_bad_nick"); return; }
       if (form.avatar < 0) form.avatar = Math.floor(Math.random() * 12);
-      set("pl_nick", nick); set("pl_avatar", String(form.avatar)); set("pl_locale", form.locale); set("pl_lang", form.locale);
+      set("pl_nick", nick); set("pl_avatar", String(form.avatar)); set("pl_lang", lang);
       document.getElementById("joinbtn").disabled = true;
-      send({ t: "join", room, device, token: get("pl_tok_" + room), nick, avatar: form.avatar, locale: form.locale });
+      send({ t: "join", room, device, token: get("pl_tok_" + room), nick, avatar: form.avatar, locale: questionLang() });
     };
   }
   function meBar() {
-    if (!snap || !snap.me) { $me.innerHTML = ""; return; }
-    $me.innerHTML = `${plAvatarSVG(snap.me.avatar, 28)}<span>${esc(snap.me.nick)}</span><b>${esc(T("score", { s: snap.me.score }))}</b>`;
+    $me.innerHTML = snap && snap.me ? `${avatar(snap.me.avatar, "round")}<span>${esc(snap.me.nick)}</span><b>${esc(T("score", { s: snap.me.score }))}</b>` : "";
   }
   function playersList() {
-    return `<ul class="plist">` + snap.players.map((p) => `<li class="${p.connected ? "" : "off"}">${plAvatarSVG(p.avatar, 34)}<span>${esc(p.nick)}${p.id === pid ? ` <em>(${esc(T("you"))})</em>` : ""}</span>${p.ready ? '<i class="ok" aria-label="ready">✓</i>' : ""}</li>`).join("") + `</ul>`;
+    return `<ul class="rows">` + snap.players.map((p) => `<li class="${p.connected ? "" : "off"}">${avatar(p.avatar, "round")}<span class="nm">${esc(p.nick)}${p.id === pid ? ` (${esc(T("you"))})` : ""}</span>${p.ready ? `<i class="dot ok">${ICON.check}</i>` : ""}</li>`).join("") + `</ul>`;
   }
   function render() {
     if (!snap) return;
-    if (snap.me) { lang = uiFor(snap.me.locale); setDir(lang); }
+    document.documentElement.lang = lang;
     meBar();
-    const st = snap.state === "PAUSED" ? snap.paused_from : snap.state;
-    banner(snap.state === "PAUSED" ? T("paused") : "");
-    if (snap.remaining_ms !== undefined && snap.state !== "PAUSED") { endAt = performance.now() + snap.remaining_ms; durMs = snap.duration_ms || 3000; startTimer(); }
-    else if (snap.state === "PAUSED") { endAt = 0; }
+    const paused = snap.state === "PAUSED";
+    const st = paused ? snap.paused_from : snap.state;
+    document.body.classList.toggle("paused", paused);
+    banner(paused ? T("paused") : "", ICON.pause);
+    endAt = snap.remaining_ms !== undefined && !paused ? performance.now() + snap.remaining_ms : 0;
+    draw(st);
+    startClock(paused);
+  }
+  function draw(st) {
     switch (st) {
       case "LOBBY": return renderLobby();
       case "COUNTDOWN": return renderCountdown();
@@ -163,60 +183,62 @@
   }
   function renderLobby() {
     if (!snap.me) { if (welcome) renderJoin(); return; }
-    view(`<section class="card center"><div class="hero-av">${plAvatarSVG(snap.me.avatar, 96)}</div><p class="msg">${esc(T("waiting_host"))}</p>
-      <button class="btn ${snap.me.ready ? "ghost" : ""}" id="ready">${esc(snap.me.ready ? T("not_ready") : T("ready"))}</button></section>
-      <section class="card"><h2>${esc(T("players"))} <small>${snap.players.length}/${snap.max_players}</small></h2>${playersList()}</section>`, "dyn");
-    document.getElementById("ready").onclick = () => send({ t: "ready", ready: !snap.me.ready });
+    const [head, rest] = T("waiting_host").split(/(?<=!)\s+/);
+    if (view(`<section class="center"><div class="oval">${avatar(snap.me.avatar)}</div><h1>${esc(head)}</h1><p class="msg">${esc(rest || "")}</p>
+      <button class="switch ${snap.me.ready ? "on" : ""}" id="ready" aria-pressed="${!!snap.me.ready}"><i></i><span>${esc(T(snap.me.ready ? "ready" : "not_ready"))}</span></button></section>
+      <section><h2>${esc(T("players"))} ${snap.players.length}/${snap.max_players}</h2>${playersList()}</section>`, "lobby"))
+      document.getElementById("ready").onclick = () => send({ t: "ready", ready: !snap.me.ready });
   }
   function renderCountdown() {
     selected = []; pendingCid = "";
-    view(`<section class="card center"><p class="kicker">${esc(T("q_of", { n: snap.index + 1, m: snap.total }))}</p><h1 class="huge">${esc(T("get_ready"))}</h1><div class="count" id="cd"></div></section>`, "countdown");
+    view(`<section class="middle">${kicker()}<h1 class="huge">${esc(T("get_ready"))}</h1><div class="count"><span id="cd"></span></div></section>`, "countdown-" + snap.index);
   }
   function qHead(q) {
-    return `<p class="kicker">${esc(T("q_of", { n: snap.index + 1, m: snap.total }))}</p>
-      <div class="timer" role="timer"><div class="bar" id="bar"></div></div>
-      <span class="badge type-${q.type}">${esc(T("t_" + q.type))}</span><h1 class="q" dir="auto">${esc(q.question)}</h1>${mediaHtml(q)}`;
+    return `${kicker()}<div class="timer" role="timer"><div class="bar" id="bar"></div></div><p class="kind">${esc(T("t_" + q.type))}</p>
+      <h1 class="q ${q.question.length > 90 ? "long" : ""}">${esc(q.question)}</h1>${mediaHtml(q)}`;
   }
   function mediaHtml(q, small) {
     if (!q.media || q.media.kind !== "image" || !/^\/m\/[A-Za-z0-9_-]+\.(png|jpg|webp)$/.test(q.media.url)) return "";
-    return `<div class="qimg${small ? " small" : ""}"><img src="${esc(RELAY + q.media.url)}" alt="${esc(q.media.alt || "")}" width="${+q.media.w || 4}" height="${+q.media.h || 3}" decoding="async"></div>`;
+    return `<div class="qimg${small ? " small" : ""}"><img src="${esc(RELAY + q.media.url)}" alt="" width="${+q.media.w || 4}" height="${+q.media.h || 3}" decoding="async"></div>`;
   }
   function renderQuestion() {
     const q = snap.question; if (!q) return;
-    if (q.id !== lastQid) { lastQid = q.id; selected = []; pendingCid = ""; lastScreen = ""; }
+    if (q.id !== lastQid) { lastQid = q.id; selected = []; pendingCid = ""; }
     if (snap.me.locked) {
-      view(`<section class="card center">${qHead(q)}<div class="big-ico ok">✓</div><h2>${esc(T("locked"))}</h2>
-        <p class="msg" id="lockcount">${esc(T("locked_wait", { n: snap.locked_count || 0, m: snap.players.filter((p) => p.connected).length }))}</p>
-        <ul class="answers small">${answersHtml(q, snap.me.answer, null, true)}</ul></section>`, "dyn");
+      view(`<section class="center">${qHead(q)}<div class="locked"><i class="dot ok big">${ICON.check}</i><div><h2>${esc(T("locked"))}</h2>
+        <p id="lockcount">${esc(T("locked_wait", { n: snap.locked_count || 0, m: snap.players.filter((p) => p.connected).length }))}</p></div></div>
+        <ul class="answers">${answersHtml(q, snap.me.answer, null, true)}</ul></section>`, "locked-" + q.id);
       return;
     }
-    view(`<section class="card">${qHead(q)}<ul class="answers" role="${q.type === "multiple" ? "group" : "radiogroup"}">${answersHtml(q, selected, null, false)}</ul>
-      <button class="btn lock" id="lock">${esc(T("lock"))}</button><p class="hint">${esc(T("lock_hint"))}</p></section>`, "q-" + q.id);
+    if (!view(`<section class="center">${qHead(q)}<ul class="answers" role="${q.type === "multiple" ? "group" : "radiogroup"}">${answersHtml(q, selected, null, false)}</ul>
+      <button class="btn lock" id="lock" disabled>${esc(T("lock"))}</button><p class="hint">${esc(T("lock_hint"))}</p></section>`, "q-" + q.id)) return;
     $app.querySelectorAll(".ans").forEach((b) => b.onclick = () => {
       const id = b.dataset.id;
       if (q.type === "multiple") selected = selected.includes(id) ? selected.filter((x) => x !== id) : selected.concat([id]);
       else selected = [id];
       $app.querySelectorAll(".ans").forEach((x) => { const on = selected.includes(x.dataset.id); x.classList.toggle("sel", on); x.setAttribute("aria-checked", on); });
+      document.getElementById("lock").disabled = !selected.length;
     });
     document.getElementById("lock").onclick = () => {
-      if (!selected.length) { toast("pick_first"); return; }
+      if (!selected.length) return;
       if (!pendingCid) pendingCid = rnd(8);
       send({ t: "lock", cid: pendingCid, answers: selected });
     };
   }
   function answersHtml(q, mine, correct, disabled) {
     return q.answers.map((a, i) => {
-      const mk = MARKS[i] || MARKS[0];
       const isMine = (mine || []).includes(a.id);
-      let cls = "ans " + mk.c + (isMine ? " sel" : "");
-      let tail = "";
-      if (correct) { if (correct.includes(a.id)) { cls += " right"; tail = '<i class="res">✓</i>'; } else if (isMine) { cls += " wrongpick"; tail = '<i class="res">✗</i>'; } else cls += " dim"; }
+      let cls = "ans m" + i + (isMine && !correct ? " sel" : ""), tail = isMine && !correct ? `<i class="dot ok">${ICON.check}</i>` : "";
+      if (correct && correct.includes(a.id)) { cls += " right"; tail = `<i class="dot ok">${ICON.check}</i>`; }
+      else if (correct && isMine) { cls += " miss"; tail = `<i class="dot no">${ICON.cross}</i>`; }
+      else if (correct) cls += " dim";
       return `<li><button class="${cls}" data-id="${esc(a.id)}" role="${q.type === "multiple" ? "checkbox" : "radio"}" aria-checked="${isMine}" ${disabled ? "disabled" : ""}>
-        <span class="mk"><b>${mk.l}</b><i>${mk.i}</i></span><span class="tx" dir="auto">${esc(a.text)}</span>${isMine && !correct ? '<i class="chk">✓</i>' : ""}${tail}</button></li>`;
+        <i class="mark" aria-hidden="true"></i><span>${esc(a.text)}</span>${tail}</button></li>`;
     }).join("");
   }
   function renderClosed() {
-    view(`<section class="card center"><div class="big-ico">⏱</div><h1 class="huge">${esc(snap.me && snap.me.locked ? T("locked") : T("time_up"))}</h1></section>`, "closed");
+    const locked = snap.me && snap.me.locked;
+    view(`<section class="middle">${locked ? `<i class="dot ok huge-dot">${ICON.check}</i>` : ICON.alarm}<h1 class="huge">${esc(T(locked ? "locked" : "time_up"))}</h1></section>`, "closed-" + snap.index);
   }
   function myRow() { return (snap.board || []).find((r) => r.id === pid); }
   function renderReveal() {
@@ -225,38 +247,35 @@
     const good = me.gained > 0;
     const head = good ? T("correct") : (answered ? T("wrong") : T("missed"));
     if (good && lastConfetti !== "q-" + snap.index) { lastConfetti = "q-" + snap.index; setTimeout(() => confetti(40), 250); if (navigator.vibrate) navigator.vibrate([30, 40, 30]); }
-    view(`<section class="card center ${good ? "win" : "lose"}"><div class="big-ico ${good ? "ok" : "no"}">${good ? "✓" : "✗"}</div><h1 class="huge">${esc(head)}</h1>
-      ${good ? `<p class="pts">${esc(T("points", { p: me.gained }))}</p>` : ""}${r.fastest === pid ? `<p class="fast">⚡ ${esc(T("fastest"))}</p>` : ""}
-      <p class="msg">${esc(T("your_rank", { r: row.rank || "–" }))} · ${esc(T("score", { s: me.score }))}</p></section>
-      ${q ? `<section class="card"><h2 class="q small" dir="auto">${esc(q.question)}</h2>${mediaHtml(q, true)}<ul class="answers small">${answersHtml(q, me.answer, r.correct || [], true)}</ul>
-      ${snap.explanation ? `<p class="expl" dir="auto">${esc(snap.explanation)}</p>` : ""}</section>` : ""}`, "dyn");
+    view(`<section class="center result ${good ? "win" : "lose"}"><i class="dot ${good ? "ok" : "no"} huge-dot">${good ? ICON.check : ICON.cross}</i><h1 class="huge">${esc(head)}</h1>
+      ${good ? `<p class="pill ok">${esc(T("points", { p: me.gained }))}</p>` : ""}${r.fastest === pid ? `<p class="msg">${esc(T("fastest"))}</p>` : ""}
+      <p class="pill">${ICON.crown}<span>${standing(row)}</span></p>
+      ${q ? `<h2 class="q small">${esc(q.question)}</h2>${mediaHtml(q, true)}<ul class="answers small">${answersHtml(q, me.answer, r.correct || [], true)}</ul>` : ""}
+      ${snap.explanation ? `<p class="expl">${esc(snap.explanation)}</p>` : ""}</section>`, "reveal-" + snap.index);
   }
-  function boardHtml(rows, n) {
-    return `<ol class="board">` + rows.slice(0, n).map((r) => {
-      const d = r.prev_rank - r.rank;
-      return `<li class="${r.id === pid ? "mine" : ""}"><span class="rk">${r.rank}</span>${plAvatarSVG(r.avatar, 34)}<span class="nm">${esc(r.nick)}</span>
-        ${d > 0 ? '<i class="up">▲</i>' : d < 0 ? '<i class="down">▼</i>' : ""}<b>${r.score}</b></li>`;
+  function boardHtml(rows) {
+    return `<ol class="rows board">` + rows.map((r) => {
+      const d = snap.index > 0 ? r.prev_rank - r.rank : 0;
+      return `<li class="${r.id === pid ? "mine" : ""}"><span class="rk">${r.rank}</span>${avatar(r.avatar, "round")}<span class="nm">${esc(r.nick)}</span>
+        ${d ? `<i class="${d > 0 ? "up" : "down"}"></i>` : ""}<b>${r.score}</b></li>`;
     }).join("") + `</ol>`;
   }
   function renderBoard() {
     const row = myRow() || {};
-    view(`<section class="card"><h2>${esc(T("leaderboard"))}</h2><p class="msg">${esc(T("your_rank", { r: row.rank || "–" }))}</p>${boardHtml(snap.board || [], 10)}</section>`, "dyn");
+    view(`<section class="center"><h1 class="huge">${esc(T("leaderboard"))}</h1><p class="msg">${esc(T("your_rank", { r: row.rank || "–" }))}</p><div class="frame">${boardHtml(snap.board || [])}</div></section>`, "board-" + snap.index);
   }
   function renderFinal() {
     const rows = snap.board || [], row = myRow() || {};
-    const crown = '<svg class="crown" viewBox="0 0 44 26" aria-hidden="true"><path d="M2 24 L2 7 L12 15 L22 1 L32 15 L42 7 L42 24Z" fill="#ffc94a" stroke="#fff1c2" stroke-width="2" stroke-linejoin="round"/></svg>';
-    const podium = rows.slice(0, 3).map((r, i) => `<div class="pod p${i + 1}">${i === 0 ? crown : ""}${plAvatarSVG(r.avatar, i === 0 ? 72 : 56)}<b>${esc(r.nick)}</b><span>${r.score}</span><div class="step">${r.rank}</div></div>`);
-    const order = [podium[1] || "", podium[0] || "", podium[2] || ""].join("");
-    view(`<section class="card center"><h1>${esc(T("final"))}</h1><div class="podium">${order}</div>
-      <p class="msg">${esc(T("your_rank", { r: row.rank || "–" }))} · ${esc(T("score", { s: row.score || 0 }))} · ${esc(T("stats", { c: row.correct || 0 }))}</p>
-      ${boardHtml(rows, 10)}<p class="hint">${esc(T("play_again"))}</p></section>`, "final");
-    if (lastConfetti !== "final-" + snap.seq) { lastConfetti = "final-" + snap.seq; confetti(140); }
+    const pod = (i) => rows[i] ? `<div class="pod p${i + 1}">${i ? "" : ICON.crown}<strong>${rows[i].rank}</strong>${avatar(rows[i].avatar)}<b>${esc(rows[i].nick)}</b><span>${esc(T("score", { s: rows[i].score }))}</span></div>` : "";
+    if (view(`<section class="center"><h1>${esc(T("final"))}</h1><div class="podium">${pod(1)}${pod(0)}${pod(2)}</div>
+      <p class="msg">${standing(row)} · ${esc(T("stats", { c: row.correct || 0 }))}</p>
+      ${boardHtml(rows)}<p class="hint">${esc(T("play_again"))}</p></section>`, "final") && lastConfetti !== "final") { lastConfetti = "final"; confetti(120); }
   }
   let lastConfetti = "";
   function confetti(n) {
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const box = document.createElement("div"); box.className = "confetti";
-    const cols = ["#ffc94a", "#b44cff", "#3d5bff", "#ff4fd8", "#2fd38a"];
+    const cols = ["#35c4ff", "#b01cff", "#ff2fa8", "#ffffff"];
     for (let i = 0; i < n; i++) {
       const p = document.createElement("i");
       p.style.left = (Math.random() * 100) + "vw"; p.style.background = cols[i % cols.length];
@@ -267,17 +286,24 @@
     document.body.appendChild(box); setTimeout(() => box.remove(), 4800);
   }
 
-  // ------------------------------------------------------------ timer (display only; the TV decides)
-  function startTimer() { if (rafOn) return; rafOn = true; requestAnimationFrame(tick); }
+  // ------------------------------------------------------------ clock (display only; the TV decides)
+  function startClock(paused) {
+    clearTimeout(cdTimer);
+    const bar = document.getElementById("bar"), left = snap.remaining_ms || 0, total = snap.duration_ms || left || 1;
+    if (bar) { // the browser moves the bar by itself, no script per frame
+      bar.style.transition = "none"; bar.style.transform = `translateX(${-100 + 100 * left / total}%)`;
+      if (!paused && left > 0) { void bar.offsetWidth; bar.style.transition = `transform ${left}ms linear`; bar.style.transform = "translateX(-100%)"; }
+    }
+    if (endAt) tick();
+  }
   function tick() {
-    const bar = document.getElementById("bar"), cd = document.getElementById("cd");
-    const left = Math.max(0, endAt - performance.now());
-    if (bar && durMs) { bar.style.width = (100 * left / durMs).toFixed(2) + "%"; bar.classList.toggle("low", left < 5000); }
-    if (cd) cd.textContent = endAt ? String(Math.ceil(left / 1000)) : "";
-    if (endAt && left > 0) requestAnimationFrame(tick); else rafOn = false;
+    const left = endAt - performance.now(), bar = document.getElementById("bar"), cd = document.getElementById("cd");
+    if (bar) bar.classList.toggle("low", left < 5000);
+    if (cd) cd.textContent = String(Math.max(1, Math.ceil(left / 1000)));
+    if (left > 0) cdTimer = setTimeout(tick, (left % 1000) + 5);
   }
 
-  setDir(lang);
-  $app.innerHTML = `<section class="card center"><div class="spin"></div><p class="msg">${esc(T("connecting"))}</p></section>`;
+  document.documentElement.lang = lang;
+  if (room) renderConnecting();
   connect();
 })();
