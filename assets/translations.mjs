@@ -193,6 +193,14 @@ export const catalog = {
     "StreamLab Continuum entdecken",
     "Istraži StreamLab Continuum"
   ],
+  "ptDesc": [
+    "Das Quizspiel für den Fernseher: 2 bis 10 Spieler, die Handys sind die Controller. Über 11.500 Fragen in 34 Kategorien, und jeder spielt in seiner Sprache. 19 Sprachen.",
+    "Kviz za TV: 2 do 10 igrača, a mobiteli su kontroleri. Više od 11.500 pitanja u 34 kategorije, i svatko igra na svom jeziku. 19 jezika."
+  ],
+  "ptDiscover": [
+    "PartyLab entdecken",
+    "Istraži PartyLab"
+  ],
   "gameNote": [
     "Alle Spiele werden aktiv entwickelt. Rechne mit Vorabfunktionen, gelegentlichen Fehlern und vielen Updates. Dein Feedback hilft uns dabei.",
     "Sve igre su u aktivnom razvoju. Očekuj značajke ranog pristupa, povremene greške i česta ažuriranja. Tvoje povratne informacije pomažu nam da ih poboljšamo."
