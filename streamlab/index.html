@@ -180,7 +180,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
         <a class="btn primary" href="#price" data-i="ctaTry">24 Stunden kostenlos testen</a>
         <a class="btn ghost" href="#features" data-i="ctaMore">Alle Funktionen ↓</a>
       </div>
-      <div class="facts"><span><b>3,99 €</b> <span data-i="once">einmalig</span></span><span data-i="noSub">Kein Abo</span><span data-i="noAds">Keine Werbung, kein Tracking</span><span data-i="langs14">14 Sprachen</span><span id="installs" hidden></span></div>
+      <div class="facts"><span><b>3,99 €</b> <span data-i="once">einmalig</span></span><span data-i="noSub">Kein Abo</span><span data-i="noAds">Keine Werbung, kein Tracking</span><span data-i="langs14">14 Sprachen</span></div>
     </div>
     <img class="tv" src="../img/brand/sl-home.webp" alt="StreamLab Startseite" width="1444" height="871" fetchpriority="high">
   </div>
@@ -480,20 +480,6 @@ function show(l){
 document.querySelectorAll(".langsel").forEach(function(x){x.addEventListener("change",function(){if(location.hash.slice(1)===x.value)show(x.value);else location.hash=x.value})});
 window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(langs.indexOf(h)>=0)show(h)});
 show(location.hash.slice(1));
-// install counter: one total from our licence server, updated once a day (only the number, nothing per device)
-var INST={de:"{n}× installiert",en:"Installed {n}×",hr:"Instalirano {n}×",es:"Instalado {n}×",fr:"Installé {n}×",it:"Installato {n}×",pt:"Instalado {n}×",pl:"Zainstalowano {n}×",nl:"{n}× geïnstalleerd",tr:"{n} kez yüklendi",sr:"Instalirano {n}×",bs:"Instalirano {n}×",sl:"Nameščeno {n}×",ru:"Установок: {n}"},
-    instN=0,instEl=document.getElementById("installs");
-function instShow(){if(!instEl||instN<1)return;var l=document.documentElement.lang,t=INST[l]||INST.en,num;
-  try{num=instN.toLocaleString(l)}catch(e){num=String(instN)}
-  instEl.innerHTML=t.replace("{n}","<b>"+num+"</b>");instEl.hidden=false;}
-function instSet(n){n=Math.floor(Number(n));if(n>0){instN=n;instShow();}}
-try{var c=JSON.parse(localStorage.getItem("streamlab-installs")||"null");if(c&&c.n)instSet(c.n);
-  if(!c||Date.now()-c.t>6*3600e3)throw 0;}catch(e){
-  fetch("https://ebknefmiavymroqfjcnj.supabase.co/functions/v1/streamlab-stats").then(function(r){return r.ok?r.json():null}).then(function(d){
-    if(d&&d.installs>0){instSet(d.installs);try{localStorage.setItem("streamlab-installs",JSON.stringify({n:d.installs,t:Date.now()}))}catch(e){}}
-  }).catch(function(){});}
-window.addEventListener("hashchange",instShow);
-document.querySelectorAll(".langsel").forEach(function(x){x.addEventListener("change",function(){setTimeout(instShow,0)})});
 var figs=document.querySelectorAll("#stage figure"),btns=document.querySelectorAll("#thumbs button"),i=0,timer;
 function pick(k){figs.forEach(function(f){f.classList.toggle("on",f.dataset.k===k)});btns.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});}
 btns.forEach(function(b,ix){b.addEventListener("click",function(){clearInterval(timer);i=ix;pick(b.dataset.k)})});
